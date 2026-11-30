@@ -1,0 +1,13 @@
+Dataset: Student Performance (UCI Machine Learning Repository)
+Official URL: https://archive.ics.uci.edu/dataset/320/student+performance
+Citation: P. Cortez and A. Silva. Using Data Mining to Predict Secondary School Student Performance. In A. Brito and J. Teixeira Eds., Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008), pp. 5-12, Porto, Portugal, April 2008, EUROSIS.
+
+Files used:
+  - student-mat.csv  (Mathematics course, 395 student records)
+  - student-por.csv  (Portuguese language course, 649 student records)
+  - student.txt      (attribute dictionary)
+  - student-merge.R  (reference script for students present in both files)
+
+Delimiter: semicolon (;)
+Project setup / copy date: 2026-11-30
+Note: Raw files in this folder must remain unchanged. Cleaning outputs go to data/processed/.

@@ -1,0 +1,6 @@
+priority,finding,evidence,action_discussion,caveat
+1,Past failures strongly align with lower G3 (large effect),Cohen d + Chart 6,Early case review for failures>=1,Association; coding capped
+2,Subject gap: Portuguese mean G3 > Math,by_subject + Chart 4,Plan support capacity by subject,Different courses/tests
+3,High absence + low grade co-occur,Chart 7 + support_screen,Attendance outreach pilot,Not causal; check G3==0
+4,schoolsup=yes shows lower mean G3,effect_table + Chart 9,Audit targeting vs programme quality,Likely confounding by need
+5,Parent education tracks with grades,Chart 8 + group means,Accessible study resources,Avoid family stigma

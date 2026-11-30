@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.cursor/
+
+# Power BI / Office temp
+~$*
+*.tmp
+
+# Local duplicates of raw UCI download folder (canonical copy is data/raw/)
+student+performance/
+*.zip
+
+# Streamlit / caches
+.streamlit/secrets.toml
+__streamlit_cache__/

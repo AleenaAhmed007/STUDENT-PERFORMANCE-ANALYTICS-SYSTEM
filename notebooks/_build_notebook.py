@@ -140,6 +140,7 @@ These functions are reused for checks and cleaning.
 code("""def load_csv(file_name, subject_name):
     \"\"\"Read one subject file and add a subject column.\"\"\"
     data = pd.read_csv(RAW / file_name, sep=";")
+    data["source_row"] = data.index + 2
     data["subject"] = subject_name
     return data
 
@@ -259,8 +260,8 @@ number_columns = ["age", "Medu", "Fedu", "traveltime", "studytime", "failures",
 for column in number_columns:
     clean[column] = pd.to_numeric(clean[column], errors="coerce")
 
-# Simple ids: MAT_0001, POR_0001, ...
-clean = clean.sort_values(["subject"]).reset_index(drop=True)
+# Stable subject sort preserves each raw file's source-row order for traceability.
+clean = clean.sort_values("subject", kind="stable").reset_index(drop=True)
 ids = []
 for subject_name, group in clean.groupby("subject", sort=False):
     prefix = "MAT" if subject_name == "Math" else "POR"
@@ -274,6 +275,10 @@ clean["parent_edu_max"] = clean[["Medu", "Fedu"]].max(axis=1)
 clean["grade_change"] = clean["G3"] - clean["G1"]  # final minus first period
 clean["lower_grade"] = clean["G3"] <= LOW_GRADE
 clean["zero_final"] = clean["G3"] == 0
+clean["zero_after_nonzero_G2"] = (clean["G3"] == 0) & (clean["G2"] > 0)
+clean["parent_edu_max_band"] = clean["parent_edu_max"].map({
+    0: "0-1", 1: "0-1", 2: "2", 3: "3", 4: "4"
+})
 
 study_labels = {1: "<2h", 2: "2-5h", 3: "5-10h", 4: ">10h"}
 clean["studytime_label"] = clean["studytime"].map(study_labels)
@@ -292,10 +297,9 @@ print("Duplicates removed: 0 (none were found)")
 print("Mean G3 before:", round(raw["G3"].astype(float).mean(), 3))
 print("Mean G3 after:", round(clean["G3"].mean(), 3))
 print("Zero finals (G3=0):", int(clean["zero_final"].sum()))
+print("Zero finals after nonzero G2:", int(clean["zero_after_nonzero_G2"].sum()))
 print("Lower-grade share:", round(clean["lower_grade"].mean(), 3))
 
-clean.to_csv(OUT / "students_clean.csv", index=False)
-print("Saved:", OUT / "students_clean.csv")
 display(clean[["record_id", "subject", "G1", "G2", "G3", "grade_band", "grade_change"]].head())
 """)
 
@@ -495,9 +499,10 @@ plt.show()
 
 code("""# Chart 8: parent education (Q6)
 plt.figure(figsize=(7, 4))
-sns.pointplot(data=clean, x="parent_edu_max", y="G3", hue="subject", errorbar=("ci", 95))
+sns.pointplot(data=clean, x="parent_edu_max_band", y="G3", hue="subject",
+              order=["0-1", "2", "3", "4"], errorbar=("ci", 95))
 plt.title("Q6 — Mean G3 by highest parent education")
-plt.xlabel("Max of mother and father education (0-4)")
+plt.xlabel("Max of mother and father education (0-1 combined; then 2-4)")
 plt.ylabel("Mean G3")
 plt.show()
 """)
@@ -558,7 +563,7 @@ code("""# Chart 13: which numeric columns move together
 number_cols = ["studytime", "failures", "absences", "Medu", "Fedu", "G1", "G2", "G3", "grade_change"]
 plt.figure(figsize=(8, 6))
 sns.heatmap(clean[number_cols].corr(), annot=True, fmt=".2f", cmap="RdBu_r", center=0)
-plt.title("Correlation of key numbers")
+plt.title("Correlation of key numbers\\nNote: grade_change = G3 - G1 is mathematically linked to both")
 plt.tight_layout()
 plt.show()
 """)
@@ -581,6 +586,7 @@ for column in ["G3", "absences", "grade_change"]:
 
 print("\\nG3 = 0 rows:", int(clean["zero_final"].sum()))
 display(clean.groupby("subject")["zero_final"].agg(["sum", "mean"]).round(3))
+print("G3 = 0 with G2 > 0:", int(clean["zero_after_nonzero_G2"].sum()))
 """)
 
 code("""# Size of the difference: mean gap and a simple effect size (Cohen's d)
@@ -649,6 +655,7 @@ plt.show()
 
 code("""# Support screen for discussion only (not a prediction)
 # Rule: lower grade AND (absences at/above the 75th percentile OR at least 1 past failure)
+# The threshold is pooled across subjects; higher Math absence levels may affect subject comparisons.
 absence_cut = clean["absences"].quantile(0.75)
 clean["support_screen"] = clean["lower_grade"] & ((clean["absences"] >= absence_cut) | (clean["failures"] >= 1))
 
@@ -658,6 +665,7 @@ screen = clean.groupby("subject").agg(
     screen_rate=("support_screen", "mean"),
 ).round(3)
 print("Support screen: G3<=10 AND (absences >=", absence_cut, "OR failures >= 1)")
+print("The 75th-percentile absence cut is pooled across both subjects; Math has more absences, so this may affect subject comparisons.")
 print("This is a discussion list, not a diagnosis.")
 display(screen)
 
@@ -681,7 +689,7 @@ md("""## 10. Findings
 
 Each finding has a result, a size, and a limit.
 
-1. **Grades sit in the middle, with some zeros.** G1, G2, and G3 mostly fall around 10–15. There are 53 finals equal to 0, so the average can be pulled down. Check zeros before using the mean alone.
+1. **Grades sit in the middle, with some zeros.** G1, G2, and G3 mostly fall around 10–15. There are 53 finals equal to 0; 33 of those records had G2 > 0 (`zero_after_nonzero_G2`). This is consistent with students not sitting the final or dropping out, rather than a measured final performance of zero, though the data cannot confirm why. Check zeros before using the mean alone.
 2. **Portuguese records have a higher average final than Math.** Mean G3 is about 11.9 (Portuguese, n=649) vs 10.4 (Math, n=395). Plan support by subject. The tests are not the same exam.
 3. **Past failures go with lower current grades.** Mean G3 is about 12.1 with 0 failures and about 8.4 with 1 failure. The correlation is about -0.38. This is a strong descriptive signal, not a promise that someone will fail again.
 4. **More study time goes with a modestly higher mean G3.** From under 2 hours (mean about 10.6) to 5–10 hours (mean about 12.5). The spread inside each band is still large.
@@ -695,6 +703,7 @@ Each finding has a result, a size, and a limit.
 - Look first at the support-screen group: low grade plus high absences or a past failure.
 - Keep Math and Portuguese separate in plans and dashboards.
 - Add a filter to exclude G3 = 0, because that changes the Math average more than the Portuguese average.
+- Keep `zero_after_nonzero_G2` available in dashboards to distinguish zero finals following a nonzero second-period grade.
 - Do not treat school support or paid classes as proof that support “lowers” grades.
 - Publish group results only, and always show **n**.
 """)

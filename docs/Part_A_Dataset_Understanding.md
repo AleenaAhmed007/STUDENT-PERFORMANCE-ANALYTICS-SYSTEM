@@ -157,12 +157,15 @@ Analytical roles: **Dimension** (slice/filter), **Measure** (aggregate), **Targe
 | Derived field | Meaning | Analytical role |
 |---------------|---------|-----------------|
 | `subject` | `Math` or `Portuguese` | Dimension |
-| `record_id` | Unique row identifier | Identifier |
+| `source_row` | Original CSV line number (header is line 1) | Traceability |
+| `record_id` | Stable subject-prefixed row ID assigned in raw-file order | Identifier |
 | `grade_band` | Bands of `G3` (e.g. low / mid / high) | Dimension |
 | `age_group` | Age bands for comparison | Dimension |
 | `parent_edu_max` / `parent_edu_avg` | Combined parental education indicator | Dimension / Measure |
+| `parent_edu_max_band` | Chart grouping that combines `parent_edu_max` 0 and 1; source values remain unchanged | Dimension |
 | `grade_change_g1_g3` | `G3 - G1` | Measure |
 | `grade_change_g2_g3` | `G3 - G2` | Measure |
+| `zero_after_nonzero_G2` | `G3 = 0` and `G2 > 0` | Quality / interpretation flag |
 | `lower_grade_flag` | Indicator for defined lower `G3` band (screening discussion only) | Dimension (optional extension) |
 
 ---
@@ -196,10 +199,12 @@ These include all Section 5 required questions plus project framing. Each will b
 | 4 | **Selection / school coverage bias** | Only two Portuguese schools. Patterns may reflect local policy, grading or demographics — not national or international norms. |
 | 5 | **Association ≠ causation** | Support flags (`schoolsup`, `paid`) may be **assigned because** a student already struggles. Naïve comparisons can reverse-interpret “support linked to lower grades.” |
 | 6 | **Self-reported lifestyle and family fields** | Alcohol, free time, health, relationships may have social-desirability or recall bias, weakening reliability of associations. |
-| 7 | **Grade scale and zero finals** | Grades are 0–20; some students may have `G3 = 0` for institutional reasons (e.g. not sitting exam) rather than measured performance — can skew means and “lower band” shares if not inspected. |
+| 7 | **Grade scale and zero finals** | Grades are 0–20; some students may have `G3 = 0` for institutional reasons (e.g. not sitting exam) rather than measured performance — can skew means and “lower band” shares if not inspected. Of 53 zero finals, 33 had `G2 > 0`; this is consistent with, but does not establish, a missed final or dropout. |
 | 8 | **Imbalanced categories / small cells** | Subgroup splits (e.g. school × sex × low grade) may yield tiny samples; percentages become unstable and misleading without showing counts. |
 | 9 | **Missing calendar time** | No date field; “trends” are period-grade progression within course, not multi-year time series. Mislabeling G1–G3 as calendar trends would overclaim. |
 | 10 | **Privacy and sensitive attributes** | Even without names, combinations of attributes can be identifying in small schools. Reports should aggregate; avoid publishing row-level PII-like profiles. |
+
+The support-screen absence cutoff is the pooled 75th percentile (6 absences) across Math and Portuguese. Math records have more absences, so a shared cutoff may affect the subjects differently; interpret each subject's screen rate with that limitation in mind.
 
 ### Mitigation principles (for later modules)
 

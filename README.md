@@ -1,71 +1,74 @@
-# Student Performance & Academic Outcomes Analytics
+# Student Performance & Academic Outcomes Analytics System
 
-**Course:** Data Visualization (5th Semester) · **Group 3** · Assignment 03
+## Project details
 
-End-to-end descriptive analytics on the [UCI Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance) dataset (Math + Portuguese secondary-school records from two schools in Portugal). The project turns raw student attributes and period grades into a reproducible pipeline: cleaning & EDA, SQL analytics, Power BI dashboards, and a Streamlit exploration app — with findings framed as **associations**, not causal claims.
+**Course:** Data Visualization · **Semester:** 5th · **Group:** 3  
+**Difficulty:** Intermediate–Advanced
 
-## Short repo description (GitHub About)
+A school academic coordination office needs descriptive analytics on student achievement. This project turns the UCI Student Performance dataset into an end-to-end solution: clean and explore the data, load it into a relational database, answer academic performance questions, and build interactive Power BI and Streamlit interfaces.
+
+Findings must be framed as **associations**, not causes. Do not claim a student is certain to fail, and protect student privacy.
+
+**Official dataset source:** https://archive.ics.uci.edu/dataset/320/student+performance
+
+---
+
+## Data details
+
+| Item | Detail |
+|------|--------|
+| Dataset | Student Performance (UCI Machine Learning Repository) |
+| Citation | P. Cortez and A. Silva, FUBUTEC 2008 |
+| Files used | `student-mat.csv` (Mathematics, 395 records), `student-por.csv` (Portuguese, 649 records) |
+| Delimiter | Semicolon (`;`) |
+| Observation unit | One student–**subject** enrolment (Math or Portuguese row) |
+| Geography | Two public secondary schools in Portugal: GP (Gabriel Pereira), MS (Mousinho da Silveira) |
+| Time structure | Period grades G1 → G2 → G3 (no calendar date field) |
+| Target | Final grade `G3` (0–20 scale) |
+| Note | ~382 students appear in both subject files; stacked rows are records, not unique people unless matched |
+
+**Main attribute groups:** school/demographics, family size and parental education/jobs, travel and study time, past failures, school/family/paid support, activities and lifestyle scales, absences, and period/final grades (G1, G2, G3).
+
+Raw files live in `data/raw/` (unchanged). Cleaned analysis table: `data/processed/students_clean.csv`.
+
+---
+
+## What to build (deliverables)
+
+| Part | Deliverable | Contents |
+|------|-------------|----------|
+| **A** | Dataset understanding | Context, data dictionary, field types, ≥10 analytical questions, ≥5 data-quality/interpretation risks |
+| **B** | Python notebook | NumPy/Pandas cleaning & EDA, reusable functions, ≥10 visuals, ≥5 evidence-based findings; export cleaned CSV |
+| **C** | SQL work | Schema (PK/FK), load cleaned data, verification vs Pandas, ≥5 analytical queries, ≥2 subqueries, ≥3 JOINs |
+| **D** | Power BI report | ≥3 pages, ≥5 KPI cards, ≥8 visuals, ≥3 slicers, ≥4 DAX measures, insight notes |
+| **E** | Streamlit app | Home, data preview/quality, ≥4 KPIs, ≥3 filters, ≥5 charts, findings/limitations, CSV download; `app.py`, `requirements.txt`, README |
+| **Report** | Final PDF | Scenario, methods, cleaning rules, analysis, findings, limitations, recommendations |
+| **Presentation** | Slides + demo | Live demonstration and viva prep |
+
+**Required analytical questions (minimum):** grade distributions (G1/G2/G3); Math vs Portuguese finals; study time vs G3; failures vs outcomes; absences by grade band; family education vs grades; support flags vs outcomes; activities/free time by grade group; school/sex/age comparisons (with sample sizes); common patterns in lower grades; period grade change; non-causal support recommendations.
+
+---
+
+## File structure
 
 ```
-Group 3 DV project: UCI student performance analytics — Python/Pandas EDA, SQL, Power BI, and Streamlit.
+STUDENT-PERFORMANCE-ANALYTICS-SYSTEM/
+├── data/
+│   ├── raw/                 # Original UCI files + source citation
+│   └── processed/           # Cleaned CSV + dictionaries
+├── notebooks/
+│   └── Project_Analysis.ipynb
+├── sql/
+│   └── Analytics_Queries.sql
+├── powerbi/
+│   └── Project_Dashboard.pbix
+├── streamlit_app/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── README.md
+├── report/
+│   └── Final_Project_Report.pdf
+├── presentation/
+│   └── Final_Presentation.pptx
+└── README.md
 ```
-
-## What this repo contains
-
-| Path | Purpose | Owner (DV split) |
-|------|---------|------------------|
-| `data/raw/` | Original UCI CSVs + source citation | Shared |
-| `data/processed/` | Cleaned analysis table + metric dictionary | Aleena |
-| `notebooks/Project_Analysis.ipynb` | Part A–B: understanding, cleaning, NumPy/Pandas EDA | Aleena |
-| `sql/` | Schema, load scripts, analytical queries | Seerat |
-| `powerbi/` | Interactive Power BI report (`.pbix`) | Amna |
-| `streamlit_app/` | Interactive Streamlit app | Zartashia |
-| `docs/` | Supporting write-ups / standards | Shared |
-| `report/` · `presentation/` | Final report & slides | Everyone |
-
-## Dataset
-
-- **Source:** Cortez & Silva (2008), UCI Student Performance  
-- **Files:** `student-mat.csv` (395), `student-por.csv` (649)  
-- **Grain:** one row = one student–**subject** enrolment (not necessarily a unique person across subjects)  
-- **Target:** final grade `G3` (0–20), with interim `G1` / `G2`
-
-## Analytical focus
-
-Distributions of period grades; subject, study time, failures, absences, parental education, support flags, and school/sex/age comparisons; period-to-period grade change; support-oriented recommendations **without** predicting failure or claiming causation.
-
-## Current status
-
-- [x] Part A — context, data dictionary, questions, risks  
-- [x] Part B — Python / NumPy / Pandas notebook + cleaned CSV  
-- [ ] Part C — SQL database & queries  
-- [ ] Part D — Power BI dashboard & DAX  
-- [ ] Part E — Streamlit app  
-- [ ] Report, slides, demo / viva  
-
-## Quick start (Part B)
-
-```bash
-# from repo root
-py -3 -m pip install pandas numpy matplotlib seaborn jupyter
-# open and Run All:
-# notebooks/Project_Analysis.ipynb
-```
-
-Processed output: `data/processed/students_clean.csv` (shared input for SQL, Power BI, and Streamlit).
-
-## Team
-
-| Member | DV work |
-|--------|---------|
-| Aleena | Part A + Python/NumPy/Pandas + cleaned CSV |
-| Seerat | SQL schema, load, analytical queries |
-| Amna | Power BI dashboard & DAX |
-| Zartashia | Streamlit app, requirements, README |
-| All | Final report, slides, viva prep |
-
-## Important cautions
-
-- Do not invent values or geographic/time fields not in the data.  
-- Distinguish **association** from **causation** (especially around support flags).  
-- Protect privacy: report aggregates; avoid row-level student profiles in public materials.

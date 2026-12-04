@@ -37,7 +37,7 @@ Raw files live in `data/raw/` (unchanged). Cleaned analysis table: `data/process
 
 | Part | Deliverable | Contents |
 |------|-------------|----------|
-| **A** | Dataset understanding | Context, data dictionary, field types, ≥10 analytical questions, ≥5 data-quality/interpretation risks |
+| **A** | Dataset understanding | `docs/Part_A_Dataset_Understanding_and_Problem_Definition.md` — context, data dictionary, field types, analytical questions, risks |
 | **B** | Python notebook | NumPy/Pandas cleaning & EDA, reusable functions, ≥10 visuals, ≥5 evidence-based findings; export cleaned CSV |
 | **C** | SQL work | Schema (PK/FK), load cleaned data, verification vs Pandas, ≥5 analytical queries, ≥2 subqueries, ≥3 JOINs |
 | **D** | Power BI report | ≥3 pages, ≥5 KPI cards, ≥8 visuals, ≥3 slicers, ≥4 DAX measures, insight notes |

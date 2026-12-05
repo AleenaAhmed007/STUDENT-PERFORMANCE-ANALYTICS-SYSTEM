@@ -2,7 +2,7 @@ metric,meaning,formula
 n_records,Number of student-subject rows,COUNT(*)
 avg_final_grade,Average of G3,AVG(G3)
 median_final_grade,Median of G3,MEDIAN(G3)
-fail_band_share,Share with G3 <= 9 (Part A Fail band),AVG(G3<=9)
+fail_band_share,Share with G3 <= 9,AVG(G3<=9)
 avg_absences,Average absences,AVG(absences)
 avg_grade_change,Average of G3 - G1,AVG(G3-G1)
 zero_final_share,Share with G3 = 0,AVG(G3=0)

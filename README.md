@@ -29,7 +29,7 @@ Findings must be framed as **associations**, not causes. Do not claim a student 
 
 **Main attribute groups:** school/demographics, family size and parental education/jobs, travel and study time, past failures, school/family/paid support, activities and lifestyle scales, absences, and period/final grades (G1, G2, G3).
 
-Raw files live in `data/raw/` (unchanged). Cleaned analysis table: `data/processed/students_clean.csv`.
+Raw files live in `data/raw/` (unchanged). Cleaned outputs (Part A: subjects kept separate): `data/processed/students_math_clean.csv` and `data/processed/students_portuguese_clean.csv`.
 
 ---
 
@@ -55,9 +55,11 @@ Raw files live in `data/raw/` (unchanged). Cleaned analysis table: `data/process
 STUDENT-PERFORMANCE-ANALYTICS-SYSTEM/
 ├── data/
 │   ├── raw/                 # Original UCI files + source citation
-│   └── processed/           # Cleaned CSV + dictionaries
+│   └── processed/           # students_math_clean.csv, students_portuguese_clean.csv, metric_dictionary.csv
 ├── notebooks/
-│   └── Project_Analysis.ipynb
+│   └── Project_Analysis.ipynb   # Part B (Python / NumPy / Pandas)
+├── docs/
+│   └── Part_A_Dataset_Understanding_and_Problem_Definition.md
 ├── sql/
 │   └── Analytics_Queries.sql
 ├── powerbi/

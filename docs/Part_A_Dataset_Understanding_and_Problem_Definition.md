@@ -122,18 +122,18 @@ Role key: **Outcome** = grade measures we analyze; **Context** = demographic, fa
 
 ## 5. Data-Quality and Interpretation Risks
 
-| # | Risk | How it may affect our results |
-| --- | --- | --- |
-| 1 | **No unique student ID** | Combining Math and Portuguese files may double-count students or create incorrect matches. |
-| 2 | **Ordinal variables coded as numbers** (`studytime`, `Medu`, `Fedu`, `traveltime`, `famrel`, `freetime`, `goout`, `Dalc`, `Walc`, `health`) | Treating category codes as continuous values may produce misleading averages and correlations. |
-| 3 | **Special coding of failures** (`failures`) | Higher failure codes use special coding, so treating them as exact counts may misrepresent academic history. |
-| 4 | **Limited school coverage** (`school`: GP, MS) | Data from only two Portuguese schools may not represent other schools or countries. |
-| 5 | **Association does not mean causation** (`schoolsup`, `famsup`, `paid`) | Support may be provided to students already struggling, so lower grades do not mean support causes poor performance. |
-| 6 | **Self-reported information** (`studytime`, `Dalc`, `Walc`, `health`, `famrel`, `goout`) | Questionnaire responses may contain recall errors or reporting bias. |
-| 7 | **Zero final grades** (`G3 = 0`) | Zero grades may have different explanations and can affect averages and lower-grade percentages. |
-| 8 | **Small sample groups** (`school`, `age`, `higher`, `failures`) | Small categories may produce unstable averages and misleading percentages. |
-| 9 | **No calendar dates** (`G1`, `G2`, `G3`) | These fields show academic-period progression, not long-term yearly trends. |
-| 10 | **Privacy concerns** (demographic, family and lifestyle fields) | Combining personal attributes may make students recognizable, so we will present aggregated results. |
+| #   | Risk                                                                                                                                        | How it may affect our results                                                                                        |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 1   | **No unique student ID**                                                                                                                    | Combining Math and Portuguese files may double-count students or create incorrect matches.                           |
+| 2   | **Ordinal variables coded as numbers** (`studytime`, `Medu`, `Fedu`, `traveltime`, `famrel`, `freetime`, `goout`, `Dalc`, `Walc`, `health`) | Treating category codes as continuous values may produce misleading averages and correlations.                       |
+| 3   | **Special coding of failures** (`failures`)                                                                                                 | Higher failure codes use special coding, so treating them as exact counts may misrepresent academic history.         |
+| 4   | **Limited school coverage** (`school`: GP, MS)                                                                                              | Data from only two Portuguese schools may not represent other schools or countries.                                  |
+| 5   | **Association does not mean causation** (`schoolsup`, `famsup`, `paid`)                                                                     | Support may be provided to students already struggling, so lower grades do not mean support causes poor performance. |
+| 6   | **Self-reported information** (`studytime`, `Dalc`, `Walc`, `health`, `famrel`, `goout`)                                                    | Questionnaire responses may contain recall errors or reporting bias.                                                 |
+| 7   | **Zero final grades** (`G3 = 0`)                                                                                                            | Zero grades may have different explanations and can affect averages and lower-grade percentages.                     |
+| 8   | **Small sample groups** (`school`)                                                                                                          | Small categories may produce unstable averages and misleading percentages.                                           |
+| 9   | **No calendar dates** (`G1`, `G2`, `G3`)                                                                                                    | These fields show academic-period progression, not long-term yearly trends.                                          |
+| 10  | **Privacy concerns** (demographic, family and lifestyle fields)                                                                             | Combining personal attributes may make students recognizable, so we will present aggregated results.                 |
 
 **Overall:** We will consider these limitations during data cleaning and analysis and avoid unsupported assumptions or causal claims.
 
@@ -141,13 +141,11 @@ Role key: **Outcome** = grade measures we analyze; **Context** = demographic, fa
 
 1. **Subject files:** Keep Math and Portuguese as two separate analyses (no person-level merge). Compare them descriptively. Because some students appear in both files, results are reported as **records**, not unique students.
 2. **Grade-band thresholds** (used everywhere):
-
    | Band | G3 range |
-   | --- | --- |
-   | Excellent / Very Good | 16–20 |
-   | Good | 14–15 |
-   | Satisfactory | 12–13 |
-   | Sufficient (Pass) | 10–11 |
-   | Fail | 0–9 |
-
+    | --- | --- |
+    | Excellent / Very Good | 16–20 |
+    | Good | 14–15 |
+    | Satisfactory | 12–13 |
+    | Sufficient (Pass) | 10–11 |
+    | Fail | 0–9 |
 3. **G3 = 0 rows:** Included in the main analysis with a flag, plus a comparison that excludes them (sensitivity check).

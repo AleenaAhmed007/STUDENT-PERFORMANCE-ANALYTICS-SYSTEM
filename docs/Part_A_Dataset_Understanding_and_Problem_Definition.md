@@ -4,7 +4,7 @@
 
 **Dataset:** Student Performance (UCI Machine Learning Repository, dataset 320) – https://archive.ics.uci.edu/dataset/320/student+performance
 
-**Files used:** student-mat.csv (Mathematics, 395 rows), student-por.csv (Portuguese language, 649 rows), student.txt (attribute dictionary), student-merge.R (reference matching script). Delimiter `;`. Project copy date: 2026-11-30. Raw files stay unchanged; cleaned outputs go to data/processed/.
+**Files used:** student-mat.csv (Mathematics, 395 rows), student-por.csv (Portuguese language, 649 rows), student.txt (attribute dictionary), student-merge.R (reference matching script). Delimiter `;`. Project copy date: 2026-11-30. 
 
 **Citation:** P. Cortez and A. Silva. Using Data Mining to Predict Secondary School Student Performance. In A. Brito and J. Teixeira (Eds.), Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008), pp. 5–12, Porto, Portugal, April 2008, EUROSIS.
 
@@ -102,7 +102,7 @@ Role key: **Outcome** = grade measures we analyze; **Context** = demographic, fa
 | Q11 | How much do grades change between the first, second and final periods? | G1, G2, G3 | Difference fields, line/slope chart, histogram of grade changes |
 | Q12 | What support-oriented recommendations can be made without making causal claims? | All relevant findings | Written interpretation based on Q1–Q11 evidence, using association-based wording |
 
-### 4.2 Analytical Questions (Self-Designed)
+### 4.2 Self Designed
 
 | # | Analytical Question | Fields | Planned Method |
 | --- | --- | --- | --- |

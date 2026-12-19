@@ -1,0 +1,10 @@
+subject,parent_edu_max,education_level,n_records,mean_g3,sample_flag
+Math,1,Primary education (4th grade),39,8.51,ok
+Math,2,5th to 9th grade,96,9.42,ok
+Math,3,Secondary education,103,10.31,ok
+Math,4,Higher education,157,11.57,ok
+Portuguese,0,None,1,11.0,small group (n<30)
+Portuguese,1,Primary education (4th grade),99,10.71,ok
+Portuguese,2,5th to 9th grade,192,11.43,ok
+Portuguese,3,Secondary education,149,11.86,ok
+Portuguese,4,Higher education,208,12.96,ok

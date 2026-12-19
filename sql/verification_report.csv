@@ -1,0 +1,29 @@
+subject,metric,pandas,sql,reconciliation_csv,match
+Math,n_records,395.0,395.0,395.0,OK
+Math,avg_final_grade,10.415189873417722,10.4152,10.4152,OK
+Math,fail_band_share,0.3291139240506329,0.3291,0.3291,OK
+Math,avg_absences,5.708860759493671,5.7089,5.7089,OK
+Math,avg_grade_change,-0.4936708860759494,-0.4937,-0.4937,OK
+Math,zero_final_n,38.0,38.0,38.0,OK
+Math,zero_after_nonzero_G2_n,25.0,25.0,25.0,OK
+Math,support_screen_n,76.0,76.0,76.0,OK
+Math,median_final_grade,11.0,11.0,11.0,OK
+Math,band_Fail (0-9),130.0,130.0,130.0,OK
+Math,band_Sufficient (10-11),103.0,103.0,103.0,OK
+Math,band_Satisfactory (12-13),62.0,62.0,62.0,OK
+Math,band_Good (14-15),60.0,60.0,60.0,OK
+Math,band_Excellent (16-20),40.0,40.0,40.0,OK
+Portuguese,n_records,649.0,649.0,649.0,OK
+Portuguese,avg_final_grade,11.906009244992296,11.906,11.906,OK
+Portuguese,fail_band_share,0.15408320493066255,0.1541,0.1541,OK
+Portuguese,avg_absences,3.6594761171032357,3.6595,3.6595,OK
+Portuguese,avg_grade_change,0.5069337442218799,0.5069,0.5069,OK
+Portuguese,zero_final_n,15.0,15.0,15.0,OK
+Portuguese,zero_after_nonzero_G2_n,8.0,8.0,8.0,OK
+Portuguese,support_screen_n,66.0,66.0,66.0,OK
+Portuguese,median_final_grade,12.0,12.0,12.0,OK
+Portuguese,band_Fail (0-9),100.0,100.0,100.0,OK
+Portuguese,band_Sufficient (10-11),201.0,201.0,201.0,OK
+Portuguese,band_Satisfactory (12-13),154.0,154.0,154.0,OK
+Portuguese,band_Good (14-15),112.0,112.0,112.0,OK
+Portuguese,band_Excellent (16-20),82.0,82.0,82.0,OK

@@ -1,0 +1,4 @@
+subject,age_group,n_records,group_mean_g3,subject_mean_g3,sample_flag
+Math,17-18,180,9.94,10.42,ok
+Math,19+,29,8.76,10.42,small group (n<30)
+Portuguese,19+,41,9.85,11.91,ok

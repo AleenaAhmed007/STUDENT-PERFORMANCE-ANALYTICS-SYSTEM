@@ -1,0 +1,9 @@
+subject,weekly_study_time,n_records,mean_g3,lower_grade_pct,sample_flag
+Math,<2h,105,10.05,35.2,ok
+Math,2-5h,198,10.17,35.4,ok
+Math,5-10h,65,11.4,24.6,ok
+Math,>10h,27,11.26,25.9,small group (n<30)
+Portuguese,<2h,212,10.84,23.6,ok
+Portuguese,2-5h,305,12.09,13.4,ok
+Portuguese,5-10h,97,13.23,7.2,ok
+Portuguese,>10h,35,13.06,5.7,ok

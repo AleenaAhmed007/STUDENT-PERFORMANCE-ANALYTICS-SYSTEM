@@ -1,0 +1,5 @@
+subject,failure_group,n_records,mean_g3,lower_grade_pct
+Math,no past failures,312,11.25,25.0
+Math,one or more past failures,83,7.27,62.7
+Portuguese,no past failures,549,12.51,9.3
+Portuguese,one or more past failures,100,8.59,49.0

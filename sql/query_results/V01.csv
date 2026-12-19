@@ -1,0 +1,3 @@
+subject,n_records,avg_final_grade,fail_band_share,avg_absences,avg_grade_change,zero_final_n,zero_after_nonzero_G2_n,support_screen_n
+Math,395,10.4152,0.3291,5.7089,-0.4937,38,25,76
+Portuguese,649,11.906,0.1541,3.6595,0.5069,15,8,66

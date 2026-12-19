@@ -1,0 +1,11 @@
+subject,grade_band,n_records,share_pct
+Math,Fail (0-9),130,32.9
+Math,Sufficient (10-11),103,26.1
+Math,Satisfactory (12-13),62,15.7
+Math,Good (14-15),60,15.2
+Math,Excellent (16-20),40,10.1
+Portuguese,Fail (0-9),100,15.4
+Portuguese,Sufficient (10-11),201,31.0
+Portuguese,Satisfactory (12-13),154,23.7
+Portuguese,Good (14-15),112,17.3
+Portuguese,Excellent (16-20),82,12.6

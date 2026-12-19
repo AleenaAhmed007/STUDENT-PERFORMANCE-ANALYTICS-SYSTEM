@@ -1,0 +1,7 @@
+check_name,issue_count
+records without a valid subject,0
+records without a valid school,0
+records without a valid grade band,0
+grade_band disagrees with G3 range,0
+record_id prefix disagrees with subject,0
+age_group disagrees with age,0

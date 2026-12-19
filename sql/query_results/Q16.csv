@@ -1,0 +1,9 @@
+subject,school,sex,n_records,screened_n,screened_pct,sample_flag
+Math,Gabriel Pereira,F,183,31,16.9,ok
+Math,Gabriel Pereira,M,166,33,19.9,ok
+Math,Mousinho da Silveira,F,25,5,20.0,small group (n<30)
+Math,Mousinho da Silveira,M,21,7,33.3,small group (n<30)
+Portuguese,Gabriel Pereira,F,237,7,3.0,ok
+Portuguese,Gabriel Pereira,M,186,17,9.1,ok
+Portuguese,Mousinho da Silveira,F,146,24,16.4,ok
+Portuguese,Mousinho da Silveira,M,80,18,22.5,ok

@@ -1,0 +1,18 @@
+subject,failures_ind,study_ind,support_ind,goout_ind,n_records,pct_of_lower_grade_records
+Math,no failure,study >=2h,no school support,goes out less,24,18.5
+Math,no failure,study >=2h,no school support,goes out often,22,16.9
+Math,past failure,study >=2h,no school support,goes out often,13,10.0
+Math,past failure,study <2h,no school support,goes out often,12,9.2
+Math,past failure,study >=2h,no school support,goes out less,12,9.2
+Math,no failure,study <2h,no school support,goes out less,10,7.7
+Math,no failure,study >=2h,school support,goes out less,10,7.7
+Math,past failure,study <2h,no school support,goes out less,10,7.7
+Math,no failure,study >=2h,school support,goes out often,7,5.4
+Portuguese,past failure,study <2h,no school support,goes out less,15,15.0
+Portuguese,no failure,study >=2h,no school support,goes out less,12,12.0
+Portuguese,no failure,study <2h,no school support,goes out less,11,11.0
+Portuguese,no failure,study <2h,no school support,goes out often,11,11.0
+Portuguese,no failure,study >=2h,no school support,goes out often,11,11.0
+Portuguese,past failure,study <2h,no school support,goes out often,11,11.0
+Portuguese,past failure,study >=2h,no school support,goes out often,11,11.0
+Portuguese,past failure,study >=2h,no school support,goes out less,10,10.0

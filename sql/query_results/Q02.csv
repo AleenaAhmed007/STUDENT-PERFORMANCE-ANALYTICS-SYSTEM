@@ -1,0 +1,3 @@
+subject,mean_g1,mean_g2,mean_g3,mean_change_g1_to_g3,n_dropped,n_unchanged,n_improved
+Math,10.91,10.71,10.42,-0.49,159,93,143
+Portuguese,11.4,11.57,11.91,0.51,120,185,344

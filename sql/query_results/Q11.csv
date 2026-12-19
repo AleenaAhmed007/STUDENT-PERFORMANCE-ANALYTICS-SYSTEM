@@ -1,0 +1,15 @@
+subject,dimension,grp,n_records,mean_g3,sample_flag
+Portuguese,age_group,15-16,289,12.04,ok
+Portuguese,age_group,17-18,319,12.05,ok
+Portuguese,age_group,19+,41,9.85,ok
+Portuguese,school,Gabriel Pereira,423,12.58,ok
+Portuguese,school,Mousinho da Silveira,226,10.65,ok
+Portuguese,sex,F,383,12.25,ok
+Portuguese,sex,M,266,11.41,ok
+Math,age_group,15-16,186,11.13,ok
+Math,age_group,17-18,180,9.94,ok
+Math,age_group,19+,29,8.76,small group (n<30)
+Math,school,Gabriel Pereira,349,10.49,ok
+Math,school,Mousinho da Silveira,46,9.85,ok
+Math,sex,F,208,9.97,ok
+Math,sex,M,187,10.91,ok

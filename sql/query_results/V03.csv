@@ -1,0 +1,11 @@
+subject,grade_band,n_records
+Math,Fail (0-9),130
+Math,Sufficient (10-11),103
+Math,Satisfactory (12-13),62
+Math,Good (14-15),60
+Math,Excellent (16-20),40
+Portuguese,Fail (0-9),100
+Portuguese,Sufficient (10-11),201
+Portuguese,Satisfactory (12-13),154
+Portuguese,Good (14-15),112
+Portuguese,Excellent (16-20),82

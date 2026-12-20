@@ -1,5 +1,5 @@
-subject,school,n_below_subject_average
-Math,Gabriel Pereira,159
-Math,Mousinho da Silveira,27
-Portuguese,Gabriel Pereira,155
-Portuguese,Mousinho da Silveira,146
+subject,school,n_school,n_below_subject_average,below_avg_pct,sample_flag
+Math,Gabriel Pereira,349,159,45.6,ok
+Math,Mousinho da Silveira,46,27,58.7,ok
+Portuguese,Gabriel Pereira,423,155,36.6,ok
+Portuguese,Mousinho da Silveira,226,146,64.6,ok

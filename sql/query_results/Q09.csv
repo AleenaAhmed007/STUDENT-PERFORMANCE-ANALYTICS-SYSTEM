@@ -1,13 +1,13 @@
-subject,indicator,answer,n_records,mean_g3,lower_grade_pct
-Portuguese,famsup (family support),no,251,11.67,17.1
-Portuguese,famsup (family support),yes,398,12.06,14.3
-Portuguese,paid (paid extra classes),no,610,11.95,14.9
-Portuguese,paid (paid extra classes),yes,39,11.21,23.1
-Portuguese,schoolsup (school support),no,581,11.98,15.8
-Portuguese,schoolsup (school support),yes,68,11.28,11.8
-Math,famsup (family support),no,153,10.64,29.4
-Math,famsup (family support),yes,242,10.27,35.1
-Math,paid (paid extra classes),no,214,9.99,36.9
-Math,paid (paid extra classes),yes,181,10.92,28.2
-Math,schoolsup (school support),no,344,10.56,31.1
-Math,schoolsup (school support),yes,51,9.43,45.1
+subject,indicator,answer,n_records,mean_g3,lower_grade_pct,sample_flag
+Portuguese,famsup (family support),no,251,11.67,17.1,ok
+Portuguese,famsup (family support),yes,398,12.06,14.3,ok
+Portuguese,paid (paid extra classes),no,610,11.95,14.9,ok
+Portuguese,paid (paid extra classes),yes,39,11.21,23.1,ok
+Portuguese,schoolsup (school support),no,581,11.98,15.8,ok
+Portuguese,schoolsup (school support),yes,68,11.28,11.8,ok
+Math,famsup (family support),no,153,10.64,29.4,ok
+Math,famsup (family support),yes,242,10.27,35.1,ok
+Math,paid (paid extra classes),no,214,9.99,36.9,ok
+Math,paid (paid extra classes),yes,181,10.92,28.2,ok
+Math,schoolsup (school support),no,344,10.56,31.1,ok
+Math,schoolsup (school support),yes,51,9.43,45.1,ok

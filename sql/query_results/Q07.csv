@@ -1,11 +1,11 @@
-subject,grade_band,n_records,mean_absences,min_absences,max_absences
-Math,Fail (0-9),130,6.76,0,75
-Math,Sufficient (10-11),103,6.07,0,54
-Math,Satisfactory (12-13),62,6.02,0,23
-Math,Good (14-15),60,3.43,0,16
-Math,Excellent (16-20),40,4.3,0,24
-Portuguese,Fail (0-9),100,4.61,0,26
-Portuguese,Sufficient (10-11),201,4.39,0,22
-Portuguese,Satisfactory (12-13),154,2.86,0,21
-Portuguese,Good (14-15),112,3.39,0,32
-Portuguese,Excellent (16-20),82,2.59,0,30
+subject,grade_band,n_records,mean_absences,min_absences,max_absences,sample_flag
+Math,Fail (0-9),130,6.76,0,75,ok
+Math,Sufficient (10-11),103,6.07,0,54,ok
+Math,Satisfactory (12-13),62,6.02,0,23,ok
+Math,Good (14-15),60,3.43,0,16,ok
+Math,Excellent (16-20),40,4.3,0,24,ok
+Portuguese,Fail (0-9),100,4.61,0,26,ok
+Portuguese,Sufficient (10-11),201,4.39,0,22,ok
+Portuguese,Satisfactory (12-13),154,2.86,0,21,ok
+Portuguese,Good (14-15),112,3.39,0,32,ok
+Portuguese,Excellent (16-20),82,2.59,0,30,ok

@@ -1,11 +1,11 @@
-subject,grade_band,n_records,activities_yes_pct,mean_freetime_1to5,mean_goout_1to5
-Math,Fail (0-9),130,50.0,3.26,3.4
-Math,Sufficient (10-11),103,50.5,3.17,3.01
-Math,Satisfactory (12-13),62,45.2,3.24,2.92
-Math,Good (14-15),60,58.3,3.22,2.95
-Math,Excellent (16-20),40,52.5,3.35,2.95
-Portuguese,Fail (0-9),100,43.0,3.41,3.37
-Portuguese,Sufficient (10-11),201,41.3,3.26,3.29
-Portuguese,Satisfactory (12-13),154,54.5,2.99,3.06
-Portuguese,Good (14-15),112,55.4,3.25,3.07
-Portuguese,Excellent (16-20),82,52.4,2.96,3.07
+subject,grade_band,n_records,activities_yes_pct,mean_freetime_1to5,mean_goout_1to5,sample_flag
+Math,Fail (0-9),130,50.0,3.26,3.4,ok
+Math,Sufficient (10-11),103,50.5,3.17,3.01,ok
+Math,Satisfactory (12-13),62,45.2,3.24,2.92,ok
+Math,Good (14-15),60,58.3,3.22,2.95,ok
+Math,Excellent (16-20),40,52.5,3.35,2.95,ok
+Portuguese,Fail (0-9),100,43.0,3.41,3.37,ok
+Portuguese,Sufficient (10-11),201,41.3,3.26,3.29,ok
+Portuguese,Satisfactory (12-13),154,54.5,2.99,3.06,ok
+Portuguese,Good (14-15),112,55.4,3.25,3.07,ok
+Portuguese,Excellent (16-20),82,52.4,2.96,3.07,ok

@@ -6,7 +6,8 @@
      PART 1  Schema (tables, PK/FK, CHECKs, lookup data, view, indexes)
      PART 2  Loading instructions
      PART 3  Verification queries  (V01-V05)  - SQL vs Pandas vs reconciliation
-     PART 4  Analytical queries    (Q01-Q17)  - answer the project questions
+     PART 4  Analytical queries    (Q01-Q24)  - answer the project questions
+     PART 5  Non-causal recommendation notes (Q12), tied to the query evidence
 
    DATA USED
      data/processed/students_math_clean.csv        (Math,       395 records)
@@ -335,9 +336,12 @@ ORDER BY s.subject_id;
 
 -- @@QUERY Q02 | Q1/Q11 - Mean G1, G2, G3 and grade change per subject
 SELECT  s.subject_name                  AS subject,
+        COUNT(*)                        AS n_records,
         ROUND(AVG(r.G1), 2)             AS mean_g1,
         ROUND(AVG(r.G2), 2)             AS mean_g2,
         ROUND(AVG(r.G3), 2)             AS mean_g3,
+        ROUND(AVG(r.G2 - r.G1), 2)      AS mean_change_g1_to_g2,
+        ROUND(AVG(r.G3 - r.G2), 2)      AS mean_change_g2_to_g3,
         ROUND(AVG(r.grade_change), 2)   AS mean_change_g1_to_g3,
         SUM(r.grade_change < 0)         AS n_dropped,
         SUM(r.grade_change = 0)         AS n_unchanged,
@@ -402,7 +406,8 @@ SELECT  s.subject_name                  AS subject,
         COUNT(*)                        AS n_records,
         ROUND(AVG(r.absences), 2)       AS mean_absences,
         MIN(r.absences)                 AS min_absences,
-        MAX(r.absences)                 AS max_absences
+        MAX(r.absences)                 AS max_absences,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
 FROM    records r
 JOIN    subjects    s  ON s.subject_id  = r.subject_id
 JOIN    grade_bands gb ON gb.grade_band = r.grade_band
@@ -426,15 +431,18 @@ ORDER BY s.subject_id, el.level_code;
 -- Association only: students may receive support BECAUSE they already struggle.
 SELECT  subject_name AS subject, 'schoolsup (school support)' AS indicator,
         schoolsup AS answer, COUNT(*) AS n_records, ROUND(AVG(G3), 2) AS mean_g3,
-        ROUND(100.0 * AVG(lower_grade), 1) AS lower_grade_pct
+        ROUND(100.0 * AVG(lower_grade), 1) AS lower_grade_pct,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
 FROM    v_records_full GROUP BY subject_name, schoolsup
 UNION ALL
 SELECT  subject_name, 'famsup (family support)',
-        famsup, COUNT(*), ROUND(AVG(G3), 2), ROUND(100.0 * AVG(lower_grade), 1)
+        famsup, COUNT(*), ROUND(AVG(G3), 2), ROUND(100.0 * AVG(lower_grade), 1),
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END
 FROM    v_records_full GROUP BY subject_name, famsup
 UNION ALL
 SELECT  subject_name, 'paid (paid extra classes)',
-        paid, COUNT(*), ROUND(AVG(G3), 2), ROUND(100.0 * AVG(lower_grade), 1)
+        paid, COUNT(*), ROUND(AVG(G3), 2), ROUND(100.0 * AVG(lower_grade), 1),
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END
 FROM    v_records_full GROUP BY subject_name, paid
 ORDER BY 1 DESC, 2, 3;
 
@@ -444,7 +452,8 @@ SELECT  s.subject_name                                              AS subject,
         COUNT(*)                                                    AS n_records,
         ROUND(100.0 * AVG(r.activities = 'yes'), 1)                 AS activities_yes_pct,
         ROUND(AVG(r.freetime), 2)                                   AS mean_freetime_1to5,
-        ROUND(AVG(r.goout), 2)                                      AS mean_goout_1to5
+        ROUND(AVG(r.goout), 2)                                      AS mean_goout_1to5,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
 FROM    records r
 JOIN    subjects    s  ON s.subject_id  = r.subject_id
 JOIN    grade_bands gb ON gb.grade_band = r.grade_band
@@ -482,7 +491,8 @@ SELECT  s.subject_name                                             AS subject,
         COUNT(*)                                                   AS n_records,
         ROUND(100.0 * COUNT(*) /
               (SELECT COUNT(*) FROM records x
-               WHERE x.subject_id = r.subject_id AND x.lower_grade = 1), 1) AS pct_of_lower_grade_records
+               WHERE x.subject_id = r.subject_id AND x.lower_grade = 1), 1) AS pct_of_lower_grade_records,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
 FROM    records r
 JOIN    subjects s ON s.subject_id = r.subject_id
 WHERE   r.lower_grade = 1
@@ -505,13 +515,17 @@ ORDER BY s.subject_id;
 -- @@QUERY Q14 | SUBQUERY 1 - Records below their own subject's average G3, by school
 SELECT  s.subject_name                  AS subject,
         sc.school_name                  AS school,
-        COUNT(*)                        AS n_below_subject_average
+        COUNT(*)                        AS n_school,
+        SUM(r.G3 < (SELECT AVG(r2.G3)
+                    FROM   records r2
+                    WHERE  r2.subject_id = r.subject_id)) AS n_below_subject_average,
+        ROUND(100.0 * AVG(r.G3 < (SELECT AVG(r2.G3)
+                                  FROM   records r2
+                                  WHERE  r2.subject_id = r.subject_id)), 1) AS below_avg_pct,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
 FROM    records r
 JOIN    subjects s  ON s.subject_id   = r.subject_id
 JOIN    schools  sc ON sc.school_code = r.school_code
-WHERE   r.G3 < (SELECT AVG(r2.G3)
-                FROM   records r2
-                WHERE  r2.subject_id = r.subject_id)
 GROUP BY s.subject_id, s.subject_name, sc.school_name
 ORDER BY s.subject_id, sc.school_name;
 
@@ -558,4 +572,243 @@ WHERE   r.lower_grade = 1
   AND   r.record_id NOT IN (SELECT record_id FROM records WHERE support_screen = 1)
 GROUP BY s.subject_id, s.subject_name
 ORDER BY s.subject_id;
+
+-- @@QUERY Q18 | Q1 - G1, G2 and G3 distribution summaries (mean, median, min, max, zeros)
+-- Median uses the same even/odd midpoint rule as V02, because SQLite has no MEDIAN.
+WITH long AS (
+    SELECT subject_id, 'G1' AS period, 1 AS period_order, G1 AS grade FROM records
+    UNION ALL
+    SELECT subject_id, 'G2', 2, G2 FROM records
+    UNION ALL
+    SELECT subject_id, 'G3', 3, G3 FROM records
+),
+ranked AS (
+    SELECT  subject_id, period, period_order, grade,
+            ROW_NUMBER() OVER (PARTITION BY subject_id, period ORDER BY grade) AS rn,
+            COUNT(*)     OVER (PARTITION BY subject_id, period)                 AS n
+    FROM    long
+),
+med AS (
+    SELECT  subject_id, period, period_order, AVG(grade) AS median_grade
+    FROM    ranked
+    WHERE   rn IN ((n + 1) / 2, (n + 2) / 2)
+    GROUP BY subject_id, period, period_order
+)
+SELECT  s.subject_name                 AS subject,
+        l.period                       AS period,
+        COUNT(*)                       AS n_records,
+        ROUND(AVG(l.grade), 2)         AS mean_grade,
+        ROUND(m.median_grade, 2)       AS median_grade,
+        MIN(l.grade)                   AS min_grade,
+        MAX(l.grade)                   AS max_grade,
+        SUM(l.grade = 0)               AS zero_n,
+        ROUND(100.0 * AVG(l.grade = 0), 1) AS zero_pct
+FROM    long l
+JOIN    subjects s ON s.subject_id = l.subject_id
+JOIN    med      m ON m.subject_id = l.subject_id AND m.period = l.period
+GROUP BY s.subject_id, s.subject_name, l.period_order, l.period, m.median_grade
+ORDER BY s.subject_id, l.period_order;
+
+-- @@QUERY Q19 | Q1 - Score frequencies for G1, G2 and G3 (observed grades 0-20)
+WITH long AS (
+    SELECT subject_id, 'G1' AS period, 1 AS period_order, G1 AS grade FROM records
+    UNION ALL
+    SELECT subject_id, 'G2', 2, G2 FROM records
+    UNION ALL
+    SELECT subject_id, 'G3', 3, G3 FROM records
+),
+tot AS (
+    SELECT subject_id, period, COUNT(*) AS n_period
+    FROM   long
+    GROUP BY subject_id, period
+)
+SELECT  s.subject_name                                           AS subject,
+        l.period                                                 AS period,
+        l.grade                                                  AS grade,
+        COUNT(*)                                                 AS n_records,
+        ROUND(100.0 * COUNT(*) / t.n_period, 1)                  AS share_pct
+FROM    long l
+JOIN    subjects s ON s.subject_id = l.subject_id
+JOIN    tot      t ON t.subject_id = l.subject_id AND t.period = l.period
+GROUP BY s.subject_id, s.subject_name, l.period_order, l.period, l.grade, t.n_period
+ORDER BY s.subject_id, l.period_order, l.grade;
+
+-- @@QUERY Q20 | Q6 - Mother's education (Medu) vs final grade
+SELECT  s.subject_name                  AS subject,
+        el.level_code                   AS Medu,
+        el.description                  AS education_level,
+        COUNT(*)                        AS n_records,
+        ROUND(AVG(r.G3), 2)             AS mean_g3,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
+FROM    records r
+JOIN    subjects         s  ON s.subject_id  = r.subject_id
+JOIN    education_levels el ON el.level_code = r.Medu
+GROUP BY s.subject_id, s.subject_name, el.level_code, el.description
+ORDER BY s.subject_id, el.level_code;
+
+-- @@QUERY Q21 | Q6 - Father's education (Fedu) vs final grade
+SELECT  s.subject_name                  AS subject,
+        el.level_code                   AS Fedu,
+        el.description                  AS education_level,
+        COUNT(*)                        AS n_records,
+        ROUND(AVG(r.G3), 2)             AS mean_g3,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
+FROM    records r
+JOIN    subjects         s  ON s.subject_id  = r.subject_id
+JOIN    education_levels el ON el.level_code = r.Fedu
+GROUP BY s.subject_id, s.subject_name, el.level_code, el.description
+ORDER BY s.subject_id, el.level_code;
+
+-- @@QUERY Q22 | Q6 - Mean G3 by Medu and Fedu together (long form of the Part B heatmap)
+-- Level-0 cells are tiny; they are shown with n and flagged, never used as a targeting rule.
+SELECT  s.subject_name                  AS subject,
+        r.Medu                          AS Medu,
+        r.Fedu                          AS Fedu,
+        COUNT(*)                        AS n_records,
+        ROUND(AVG(r.G3), 2)             AS mean_g3,
+        CASE WHEN COUNT(*) < 30 THEN 'small group (n<30)' ELSE 'ok' END AS sample_flag
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name, r.Medu, r.Fedu
+ORDER BY s.subject_id, r.Medu, r.Fedu;
+
+-- @@QUERY Q23 | Q11 - Period-to-period grade change: G1 to G2, G2 to G3, and G1 to G3
+SELECT  s.subject_name                  AS subject,
+        COUNT(*)                        AS n_records,
+        ROUND(AVG(r.G1), 2)             AS mean_g1,
+        ROUND(AVG(r.G2), 2)             AS mean_g2,
+        ROUND(AVG(r.G3), 2)             AS mean_g3,
+        ROUND(AVG(r.G2 - r.G1), 2)      AS mean_change_g1_to_g2,
+        SUM(r.G2 < r.G1)                AS n_dropped_g1_to_g2,
+        SUM(r.G2 = r.G1)                AS n_unchanged_g1_to_g2,
+        SUM(r.G2 > r.G1)                AS n_improved_g1_to_g2,
+        ROUND(AVG(r.G3 - r.G2), 2)      AS mean_change_g2_to_g3,
+        SUM(r.G3 < r.G2)                AS n_dropped_g2_to_g3,
+        SUM(r.G3 = r.G2)                AS n_unchanged_g2_to_g3,
+        SUM(r.G3 > r.G2)                AS n_improved_g2_to_g3,
+        ROUND(AVG(r.G3 - r.G1), 2)      AS mean_change_g1_to_g3,
+        SUM(r.G3 < r.G1)                AS n_dropped_g1_to_g3,
+        SUM(r.G3 = r.G1)                AS n_unchanged_g1_to_g3,
+        SUM(r.G3 > r.G1)                AS n_improved_g1_to_g3
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name
+ORDER BY s.subject_id;
+
+-- @@QUERY Q24 | Q12 - Evidence table for non-causal support discussion
+-- Each row is an association for discussion. None of these numbers is a cause or a diagnosis.
+-- value_label and share_label state what value and share_pct mean on that row.
+SELECT  '1 past failures' AS discussion_topic,
+        s.subject_name    AS subject,
+        CASE WHEN r.failures = 0 THEN 'no past failures'
+             ELSE 'one or more past failures' END AS grp,
+        COUNT(*)          AS n_records,
+        ROUND(AVG(r.G3), 2) AS value,
+        'mean G3'         AS value_label,
+        ROUND(100.0 * AVG(r.lower_grade), 1) AS share_pct,
+        'lower-grade share' AS share_label,
+        'Open a conversation; do not label the student.' AS discussion_note
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name, (r.failures = 0)
+UNION ALL
+SELECT  '2 period progression',
+        s.subject_name,
+        'G1 to G3',
+        COUNT(*),
+        ROUND(AVG(r.grade_change), 2),
+        'mean G3-G1',
+        ROUND(100.0 * AVG(r.G3 < r.G1), 1),
+        'share with G3 < G1',
+        'Review after G1 and G2, not only at the final grade.'
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name
+UNION ALL
+SELECT  '3 zero finals',
+        s.subject_name,
+        'G3 = 0',
+        COUNT(*),
+        ROUND(AVG(CASE WHEN r.G3 > 0 THEN r.G3 END), 2),
+        'mean G3 excluding zeros',
+        ROUND(100.0 * AVG(r.G3 = 0), 1),
+        'zero-final share',
+        'Ask why the final is zero before any conclusion.'
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name
+UNION ALL
+SELECT  '4 study time 5-10h vs <2h',
+        s.subject_name,
+        st.studytime_label,
+        COUNT(*),
+        ROUND(AVG(r.G3), 2),
+        'mean G3',
+        ROUND(100.0 * AVG(r.lower_grade), 1),
+        'lower-grade share',
+        'Self-reported hours. Discuss study routine, not hours alone.'
+FROM    records r
+JOIN    subjects         s  ON s.subject_id = r.subject_id
+JOIN    studytime_levels st ON st.studytime = r.studytime
+WHERE   r.studytime IN (1, 3)
+GROUP BY s.subject_id, s.subject_name, st.studytime, st.studytime_label
+UNION ALL
+SELECT  '5 support screen',
+        s.subject_name,
+        'support_screen = 1',
+        COUNT(*),
+        ROUND(AVG(CASE WHEN r.support_screen = 1 THEN r.G3 END), 2),
+        'mean G3 among screened records',
+        ROUND(100.0 * AVG(r.support_screen), 1),
+        'screened share',
+        'Discussion list only. Not a prediction or diagnosis.'
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name
+UNION ALL
+SELECT  '6 school support',
+        s.subject_name,
+        'schoolsup = ' || r.schoolsup,
+        COUNT(*),
+        ROUND(AVG(r.G3), 2),
+        'mean G3',
+        ROUND(100.0 * AVG(r.lower_grade), 1),
+        'lower-grade share',
+        'Support may go to students who already struggle. Do not read as an effect of support.'
+FROM    records r
+JOIN    subjects s ON s.subject_id = r.subject_id
+GROUP BY s.subject_id, s.subject_name, r.schoolsup
+ORDER BY 1, 2, 3;
 -- @@END_QUERIES
+
+
+/* ============================================================================
+   PART 5 : NON-CAUSAL RECOMMENDATION NOTES  (Section 5, Q12)
+   ----------------------------------------------------------------------------
+   Stakeholder: school academic coordination office.
+   Decision: where an early-review conversation may be worth opening.
+   Unit: student-subject RECORD. Math and Portuguese stay separate.
+   These notes use Q04-Q07, Q09, Q13, Q16, Q17, Q23 and Q24.
+   Re-run those queries after any data change; do not copy stale numbers.
+
+   1. Past failures are the strongest descriptive gap in Q05/Q06/Q24.
+      Use them to open a conversation. Never treat a failure code as a label.
+   2. G1 and G2 already track G3 closely (Q02/Q23). Review records after each
+      period, not only when G3 is known.
+   3. Zero finals are common enough to move the mean (Q13/Q18/Q24), especially
+      in Math. Ask the school why G3 is 0 before drawing a conclusion.
+   4. Mean G3 is higher at 5-10h study time than at <2h (Q04/Q24). Hours are
+      self-reported. Discuss routine; the >10h Math group is small (n<30).
+   5. Absences are higher in the fail band on average (Q07), but the pattern is
+      uneven and skewed. Treat absences as a secondary signal behind failures.
+   6. support_screen (Q16/Q24) is a discussion list: fail band AND (absences at
+      or above the subject 75th percentile OR failures >= 1). It is not a
+      prediction. Q17 shows lower-grade records the rule does not flag.
+   7. schoolsup / famsup / paid gaps (Q09/Q24) can run in either direction.
+      Students may receive support because they already struggle. Do not read
+      those gaps as proof that support helps or hurts.
+   8. Parent education, school, sex and age (Q08, Q11, Q20-Q22) are context.
+      Show n, flag n<30, and do not target groups or family background.
+   9. Publish aggregates only. Match reconciliation_checks.csv before trusting
+      any later dashboard number.
+   ============================================================================ */

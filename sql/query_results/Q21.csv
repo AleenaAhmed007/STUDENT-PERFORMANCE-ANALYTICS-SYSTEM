@@ -1,0 +1,11 @@
+subject,Fedu,education_level,n_records,mean_g3,sample_flag
+Math,0,None,2,13.0,small group (n<30)
+Math,1,Primary education (4th grade),82,9.16,ok
+Math,2,5th to 9th grade,115,10.26,ok
+Math,3,Secondary education,100,10.66,ok
+Math,4,Higher education,96,11.36,ok
+Portuguese,0,None,7,12.14,small group (n<30)
+Portuguese,1,Primary education (4th grade),174,10.94,ok
+Portuguese,2,5th to 9th grade,209,11.78,ok
+Portuguese,3,Secondary education,131,12.38,ok
+Portuguese,4,Higher education,128,12.92,ok

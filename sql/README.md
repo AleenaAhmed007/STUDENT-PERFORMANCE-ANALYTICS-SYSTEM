@@ -3,7 +3,7 @@
 ## Files
 | File | Purpose |
 |---|---|
-| `Analytics_Queries.sql` | Main deliverable: schema, loading instructions, verification queries V01-V05, analytical queries Q01-Q17 |
+| `Analytics_Queries.sql` | Main deliverable: schema, loading instructions, verification queries V01-V05, analytical queries Q01-Q24, Q12 recommendation notes |
 | `load_db.py` | Builds `student_performance.db`, loads both cleaned CSVs, verifies SQL = Pandas = reconciliation_checks.csv |
 | `run_queries.py` | Runs all queries, saves each result to `query_results/*.csv` |
 | `sqlfile.py` | Helper used by both scripts |
@@ -45,3 +45,5 @@ erDiagram
 - `school_name` and `studytime_label` are not stored in `records`; they come from lookup tables via foreign keys.
 - CHECK constraints make derived columns (grade_change, lower_grade, zero_final, parent_edu_max) agree with their base columns.
 - Median and 75th percentile are written in plain SQL (window functions), because SQLite has no MEDIAN/PERCENTILE.
+- Q18-Q19 cover G1/G2/G3 distributions; Q20-Q22 cover Medu and Fedu separately and together; Q23 covers G1→G2, G2→G3 and G1→G3 change.
+- PART 5 of the `.sql` file holds Q12 recommendation notes. They are discussion points from associations, not causal claims.

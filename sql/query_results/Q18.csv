@@ -1,0 +1,7 @@
+subject,period,n_records,mean_grade,median_grade,min_grade,max_grade,zero_n,zero_pct
+Math,G1,395,10.91,11.0,3,19,0,0.0
+Math,G2,395,10.71,11.0,0,19,13,3.3
+Math,G3,395,10.42,11.0,0,20,38,9.6
+Portuguese,G1,649,11.4,11.0,0,19,1,0.2
+Portuguese,G2,649,11.57,11.0,0,19,7,1.1
+Portuguese,G3,649,11.91,12.0,0,19,15,2.3

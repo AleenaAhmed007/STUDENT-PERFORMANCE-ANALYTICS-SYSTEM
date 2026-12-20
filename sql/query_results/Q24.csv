@@ -1,0 +1,19 @@
+discussion_topic,subject,grp,n_records,value,value_label,share_pct,share_label,discussion_note
+1 past failures,Math,no past failures,312,11.25,mean G3,25.0,lower-grade share,Open a conversation; do not label the student.
+1 past failures,Math,one or more past failures,83,7.27,mean G3,62.7,lower-grade share,Open a conversation; do not label the student.
+1 past failures,Portuguese,no past failures,549,12.51,mean G3,9.3,lower-grade share,Open a conversation; do not label the student.
+1 past failures,Portuguese,one or more past failures,100,8.59,mean G3,49.0,lower-grade share,Open a conversation; do not label the student.
+2 period progression,Math,G1 to G3,395,-0.49,mean G3-G1,40.3,share with G3 < G1,"Review after G1 and G2, not only at the final grade."
+2 period progression,Portuguese,G1 to G3,649,0.51,mean G3-G1,18.5,share with G3 < G1,"Review after G1 and G2, not only at the final grade."
+3 zero finals,Math,G3 = 0,395,11.52,mean G3 excluding zeros,9.6,zero-final share,Ask why the final is zero before any conclusion.
+3 zero finals,Portuguese,G3 = 0,649,12.19,mean G3 excluding zeros,2.3,zero-final share,Ask why the final is zero before any conclusion.
+4 study time 5-10h vs <2h,Math,5-10h,65,11.4,mean G3,24.6,lower-grade share,"Self-reported hours. Discuss study routine, not hours alone."
+4 study time 5-10h vs <2h,Math,<2h,105,10.05,mean G3,35.2,lower-grade share,"Self-reported hours. Discuss study routine, not hours alone."
+4 study time 5-10h vs <2h,Portuguese,5-10h,97,13.23,mean G3,7.2,lower-grade share,"Self-reported hours. Discuss study routine, not hours alone."
+4 study time 5-10h vs <2h,Portuguese,<2h,212,10.84,mean G3,23.6,lower-grade share,"Self-reported hours. Discuss study routine, not hours alone."
+5 support screen,Math,support_screen = 1,395,5.54,mean G3 among screened records,19.2,screened share,Discussion list only. Not a prediction or diagnosis.
+5 support screen,Portuguese,support_screen = 1,649,6.88,mean G3 among screened records,10.2,screened share,Discussion list only. Not a prediction or diagnosis.
+6 school support,Math,schoolsup = no,344,10.56,mean G3,31.1,lower-grade share,Support may go to students who already struggle. Do not read as an effect of support.
+6 school support,Math,schoolsup = yes,51,9.43,mean G3,45.1,lower-grade share,Support may go to students who already struggle. Do not read as an effect of support.
+6 school support,Portuguese,schoolsup = no,581,11.98,mean G3,15.8,lower-grade share,Support may go to students who already struggle. Do not read as an effect of support.
+6 school support,Portuguese,schoolsup = yes,68,11.28,mean G3,11.8,lower-grade share,Support may go to students who already struggle. Do not read as an effect of support.

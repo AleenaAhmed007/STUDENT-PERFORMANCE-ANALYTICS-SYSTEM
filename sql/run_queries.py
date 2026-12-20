@@ -1,5 +1,5 @@
 """
-Run every analytical query (Q01-Q17) and verification query (V01-V05) in
+Run every analytical query (Q01-Q24) and verification query (V01-V05) in
 Analytics_Queries.sql against sql/student_performance.db.
 Results are printed and saved as CSV files in sql/query_results/.
 

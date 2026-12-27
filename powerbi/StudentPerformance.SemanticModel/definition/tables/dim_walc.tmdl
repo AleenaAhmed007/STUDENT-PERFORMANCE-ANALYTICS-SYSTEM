@@ -1,0 +1,14 @@
+table dim_walc
+	lineageTag: 89d09eea-3566-42bf-93f9-16520445d2c0
+
+	column Walc
+		dataType: int64
+		lineageTag: 35f1bd1f-6c59-4a5f-8d99-c4ae1192df30
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Walc]
+
+	partition dim_walc = calculated
+		mode: import
+		source = DATATABLE("Walc", INTEGER, {{1}, {2}, {3}, {4}, {5}})
+

@@ -1,0 +1,14 @@
+table dim_sex
+	lineageTag: 8985389e-6794-4910-a9eb-ab96b80886cb
+
+	column sex
+		dataType: string
+		lineageTag: 25863b12-7c7a-46f6-a8a2-d8df8511b392
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [sex]
+
+	partition dim_sex = calculated
+		mode: import
+		source = DATATABLE("sex", STRING, {{"F"}, {"M"}})
+

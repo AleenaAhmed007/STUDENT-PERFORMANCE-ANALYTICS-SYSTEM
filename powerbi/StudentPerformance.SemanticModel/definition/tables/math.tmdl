@@ -1,0 +1,552 @@
+table math
+	lineageTag: 0ecde540-b2f0-4e10-b184-05a0132f0b61
+
+	measure 'Total Math Records' = COUNTROWS(math)
+		formatString: #,0
+		lineageTag: 810fdbae-23f8-4704-b6e6-5c55dd6d761d
+
+	measure 'Average Math G1' = AVERAGE(math[G1])
+		formatString: 0.00
+		lineageTag: ab886a73-5fe2-4509-a613-caa2350a858f
+
+	measure 'Average Math G2' = AVERAGE(math[G2])
+		formatString: 0.00
+		lineageTag: 92de8902-39e5-413c-b4b6-35370baa9a27
+
+	measure 'Average Math G3' = AVERAGE(math[G3])
+		formatString: 0.00
+		lineageTag: 16c5bc44-8e1b-47be-97d6-52a408ae8df8
+
+	measure 'Median Math G3' = MEDIAN(math[G3])
+		formatString: 0.00
+		lineageTag: 20eb54ba-e6e8-426f-ae0f-3abfd322ed02
+
+	measure 'Highest Math G3' = MAX(math[G3])
+		formatString: 0
+		lineageTag: 74b12a84-ae03-4cd3-b6b5-3deb60053836
+
+	measure 'Lowest Math G3' = MIN(math[G3])
+		formatString: 0
+		lineageTag: e3f8c2d9-8b1d-4034-82dd-a7bff2cface7
+
+	measure 'Average Math Absences' = AVERAGE(math[absences])
+		formatString: 0.00
+		lineageTag: fff51ade-041c-4d7d-9e91-b390ef4977ec
+
+	measure 'Average Math Age' = AVERAGE(math[age])
+		formatString: 0.00
+		lineageTag: 774a5c24-643c-458c-beb3-d68cd64269a7
+
+	measure 'Average Math Medu' = AVERAGE(math[Medu])
+		formatString: 0.00
+		lineageTag: e867bf46-79d4-4a32-a340-31d478471c59
+
+	measure 'Average Math Fedu' = AVERAGE(math[Fedu])
+		formatString: 0.00
+		lineageTag: b27efe9e-3b73-42ea-ab4a-b22de48b015a
+
+	measure 'Average Math Grade Change' = AVERAGE(math[grade_change])
+		formatString: 0.00
+		lineageTag: 3f29a187-21bf-4644-8776-d373d1c19de8
+
+	measure 'Math Pass Records' = CALCULATE(COUNTROWS(math), math[G3] >= 10)
+		formatString: #,0
+		lineageTag: 83b77bd8-5b0d-4294-b97d-d5a6b3465953
+
+	measure 'Math Pass Rate' = DIVIDE([Math Pass Records], [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: 44e41e60-970d-4f3f-ab74-48b4dd0edf25
+
+	measure 'Math Zero G3 Records' = CALCULATE(COUNTROWS(math), math[G3] = 0)
+		formatString: #,0
+		lineageTag: 0146b84a-ae6b-4baa-a516-9d56460b6ee2
+
+	measure 'Math Zero G3 Percentage' = DIVIDE([Math Zero G3 Records], [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: 32e38b46-9f1f-4fac-bb3e-b2a629fff04c
+
+	measure 'Average Math G3 Without Zero' = CALCULATE(AVERAGE(math[G3]), math[G3] > 0)
+		formatString: 0.00
+		lineageTag: 53a3a116-549e-4a4e-af0b-5cb46587fd89
+
+	measure 'Math Zero After Nonzero G2' = CALCULATE(COUNTROWS(math), math[zero_after_nonzero_G2] = TRUE())
+		formatString: #,0
+		lineageTag: 8a7cd90f-4fe1-46a1-8837-889da795bf41
+
+	measure 'Math Fail Band Share' = DIVIDE(CALCULATE(COUNTROWS(math), math[G3] <= 9), [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: d16a2829-072d-46b8-a546-1278fa5efdbd
+
+	measure 'Math Failures Records' = CALCULATE(COUNTROWS(math), math[failures] >= 1)
+		formatString: #,0
+		lineageTag: 34560b8d-f52e-4031-8d68-f057038f33cf
+
+	measure 'Math Internet Yes Records' = CALCULATE(COUNTROWS(math), math[internet] = "yes")
+		formatString: #,0
+		lineageTag: d147f6e7-f19b-4a7b-8bfd-669d8e969c45
+
+	measure 'Math Higher Yes Records' = CALCULATE(COUNTROWS(math), math[higher] = "yes")
+		formatString: #,0
+		lineageTag: d46a6724-92d3-4fae-926c-028abd725b91
+
+	measure 'Math Higher Yes Share' = DIVIDE([Math Higher Yes Records], [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: dd8de0aa-d152-4cf5-8415-da961150f30b
+
+	measure 'Math Romantic Yes Records' = CALCULATE(COUNTROWS(math), math[romantic] = "yes")
+		formatString: #,0
+		lineageTag: 4815d59b-52cd-4ed2-bdba-7e920c8c2206
+
+	measure 'Math GP Records' = CALCULATE(COUNTROWS(math), math[school] = "GP")
+		formatString: #,0
+		lineageTag: 68351003-1352-4a79-9f3d-36f1081d023c
+
+	measure 'Math MS Records' = CALCULATE(COUNTROWS(math), math[school] = "MS")
+		formatString: #,0
+		lineageTag: 69151333-1d98-41bd-8253-0f9935ad54de
+
+	measure 'Math School Support Yes Share' = DIVIDE(CALCULATE(COUNTROWS(math), math[schoolsup] = "yes"), [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: 7c1db61f-6769-45ce-9ee0-efa8169083f1
+
+	measure 'Math Paid Yes Share' = DIVIDE(CALCULATE(COUNTROWS(math), math[paid] = "yes"), [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: b0791bac-daf5-4692-b01d-9cb6f623d2cf
+
+	measure 'Math Average by Stage' = SWITCH(SELECTEDVALUE(GradeStage[Stage]), "G1", [Average Math G1], "G2", [Average Math G2], "G3", [Average Math G3])
+		formatString: 0.00
+		lineageTag: 985f5045-8815-4f85-aebb-d5e2bd0dc6e3
+
+	measure 'Math G3 Sensitivity' = SWITCH(SELECTEDVALUE(Sensitivity[Metric]), "All records", [Average Math G3], "Excluding G3 = 0", [Average Math G3 Without Zero])
+		formatString: 0.00
+		lineageTag: 2e3e469f-87ee-4370-8280-2d52b458d51a
+
+	measure 'Math G3 by Subject' = IF(SELECTEDVALUE(Subject[Subject]) = "Mathematics", [Average Math G3])
+		formatString: 0.00
+		lineageTag: 9a742dab-ec6f-485b-b945-42fe6253abfb
+
+	measure 'Math Small Cell Flag' = IF([Total Math Records] < 30, "Small group (n<30)", "n ok")
+		lineageTag: 8398bb37-2439-4932-99ff-8d40f63c200f
+
+	measure 'Math Excellent Records' = CALCULATE(COUNTROWS(math), math[G3] >= 16)
+		formatString: #,0
+		lineageTag: 86e094b2-b64e-4eee-9ea6-019e840b6e3e
+
+	measure 'Math Excellent Rate' = DIVIDE([Math Excellent Records], [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: f8289507-0ab6-48ea-a712-db35d59ab2e2
+
+	measure 'Average Math Famrel' = AVERAGE(math[famrel])
+		formatString: 0.00
+		lineageTag: 1682444e-9670-4a10-ab64-73e13e229fac
+
+	measure 'Average Math Dalc' = AVERAGE(math[Dalc])
+		formatString: 0.00
+		lineageTag: 5c11bab0-6b7c-4b25-ae8c-4bbfe654b52d
+
+	measure 'Average Math Walc' = AVERAGE(math[Walc])
+		formatString: 0.00
+		lineageTag: 5ae32dc3-3dea-4f2f-ae1e-3571893ade1e
+
+	measure 'Average Math Freetime' = AVERAGE(math[freetime])
+		formatString: 0.00
+		lineageTag: 3b43e8cf-0aaf-45a4-a8b3-2af01e01d9dd
+
+	measure 'Average Math Studytime' = AVERAGE(math[studytime])
+		formatString: 0.00
+		lineageTag: f7aa6a9f-dc8f-4876-8aeb-c4fbafadcbcf
+
+	measure 'Math Family Support Yes Share' = DIVIDE(CALCULATE(COUNTROWS(math), math[famsup] = "yes"), [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: 41aaa222-7809-45cb-869c-db08325148ee
+
+	measure 'Math Failures Share' = DIVIDE([Math Failures Records], [Total Math Records], 0)
+		formatString: 0.0%
+		lineageTag: f880de50-9713-4c7d-9b35-add04028b07c
+
+	measure 'Math Nonzero G3 Records' = CALCULATE(COUNTROWS(math), math[G3] > 0)
+		formatString: #,0
+		lineageTag: 23df4c08-3028-4ad2-8c3e-be2c2da04421
+
+	column school
+		dataType: string
+		lineageTag: fba0e415-db83-4752-90ba-6b2d98438749
+		summarizeBy: none
+		sourceColumn: school
+
+		annotation SummarizationSetBy = Automatic
+
+	column sex
+		dataType: string
+		lineageTag: 086ae2cc-2bd7-4f90-a6da-f277df575144
+		summarizeBy: none
+		sourceColumn: sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		lineageTag: 8e2bf8d6-7445-4b7e-a34c-c79cedb9ee74
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column address
+		dataType: string
+		lineageTag: 69ad5019-bd20-492b-93b3-6fec20d111fa
+		summarizeBy: none
+		sourceColumn: address
+
+		annotation SummarizationSetBy = Automatic
+
+	column famsize
+		dataType: string
+		lineageTag: aa418755-b75b-46cf-9a31-d5539d0e0b8d
+		summarizeBy: none
+		sourceColumn: famsize
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pstatus
+		dataType: string
+		lineageTag: 4d322d84-c975-48fa-88ea-3b3488ce51d9
+		summarizeBy: none
+		sourceColumn: Pstatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Medu
+		dataType: int64
+		lineageTag: e709c692-33ad-4506-b80b-57bcc5ac8698
+		summarizeBy: none
+		sourceColumn: Medu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fedu
+		dataType: int64
+		lineageTag: 1bae565b-18ee-45b3-bd14-7c8de9f23beb
+		summarizeBy: none
+		sourceColumn: Fedu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mjob
+		dataType: string
+		lineageTag: 6e8015b1-f209-4b60-a1f8-6bdae0d78522
+		summarizeBy: none
+		sourceColumn: Mjob
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fjob
+		dataType: string
+		lineageTag: 4fb87df0-d164-4fa1-a8e2-66f015a0b156
+		summarizeBy: none
+		sourceColumn: Fjob
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason
+		dataType: string
+		lineageTag: 07d3a926-3fd6-460b-9d6d-a977865be5b6
+		summarizeBy: none
+		sourceColumn: reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column guardian
+		dataType: string
+		lineageTag: 05b8ee1c-c1a0-432d-b432-b54f9967babc
+		summarizeBy: none
+		sourceColumn: guardian
+
+		annotation SummarizationSetBy = Automatic
+
+	column traveltime
+		dataType: int64
+		lineageTag: 83fc19a9-9d51-4938-9c5c-8c72cc581805
+		summarizeBy: none
+		sourceColumn: traveltime
+
+		annotation SummarizationSetBy = Automatic
+
+	column studytime
+		dataType: int64
+		lineageTag: 01692507-580e-46bb-acf4-2069bcd2bcf8
+		summarizeBy: none
+		sourceColumn: studytime
+
+		annotation SummarizationSetBy = Automatic
+
+	column failures
+		dataType: int64
+		lineageTag: b5cc4c93-d84a-4d2d-a537-8c4def9da0fe
+		summarizeBy: none
+		sourceColumn: failures
+
+		annotation SummarizationSetBy = Automatic
+
+	column schoolsup
+		dataType: string
+		lineageTag: 6ed28d0d-7f1e-44bb-9bf9-7375f5f3b39e
+		summarizeBy: none
+		sourceColumn: schoolsup
+
+		annotation SummarizationSetBy = Automatic
+
+	column famsup
+		dataType: string
+		lineageTag: 06c39421-4ce2-4bdf-a8b5-dc5f336ebffa
+		summarizeBy: none
+		sourceColumn: famsup
+
+		annotation SummarizationSetBy = Automatic
+
+	column paid
+		dataType: string
+		lineageTag: d2915876-442d-4a91-bbf5-5934b47acd25
+		summarizeBy: none
+		sourceColumn: paid
+
+		annotation SummarizationSetBy = Automatic
+
+	column activities
+		dataType: string
+		lineageTag: 37842255-639a-4e0d-a226-d0ffe9101083
+		summarizeBy: none
+		sourceColumn: activities
+
+		annotation SummarizationSetBy = Automatic
+
+	column nursery
+		dataType: string
+		lineageTag: 64b8c2de-2bb4-4081-b9b1-5be05a3361fc
+		summarizeBy: none
+		sourceColumn: nursery
+
+		annotation SummarizationSetBy = Automatic
+
+	column higher
+		dataType: string
+		lineageTag: 5dd05fdf-8503-4179-90d4-149815bd5edb
+		summarizeBy: none
+		sourceColumn: higher
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet
+		dataType: string
+		lineageTag: 80d80ab3-3059-46e6-bdd9-ef9ac94789d4
+		summarizeBy: none
+		sourceColumn: internet
+
+		annotation SummarizationSetBy = Automatic
+
+	column romantic
+		dataType: string
+		lineageTag: 9320a15d-fa70-4a38-8980-b1dbf8040516
+		summarizeBy: none
+		sourceColumn: romantic
+
+		annotation SummarizationSetBy = Automatic
+
+	column famrel
+		dataType: int64
+		lineageTag: 28e41eab-8c98-4a1d-bfc4-66825b51bd2a
+		summarizeBy: none
+		sourceColumn: famrel
+
+		annotation SummarizationSetBy = Automatic
+
+	column freetime
+		dataType: int64
+		lineageTag: 3a1afe27-ca53-4421-ba43-6e8e89eaba3f
+		summarizeBy: none
+		sourceColumn: freetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column goout
+		dataType: int64
+		lineageTag: 8b8b9f2a-9877-43fe-a2e9-4031ca907f18
+		summarizeBy: none
+		sourceColumn: goout
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dalc
+		dataType: int64
+		lineageTag: 56905b94-0447-49c3-b0ad-07190176b022
+		summarizeBy: none
+		sourceColumn: Dalc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Walc
+		dataType: int64
+		lineageTag: 38d667cd-d664-40ba-8116-b4f6b976b6ae
+		summarizeBy: none
+		sourceColumn: Walc
+
+		annotation SummarizationSetBy = Automatic
+
+	column health
+		dataType: int64
+		lineageTag: 6dd3ba04-0cd2-4d9b-a197-f5fef0eb5c58
+		summarizeBy: none
+		sourceColumn: health
+
+		annotation SummarizationSetBy = Automatic
+
+	column absences
+		dataType: int64
+		lineageTag: 6848ce83-90ca-4536-8518-222ad92c254f
+		summarizeBy: none
+		sourceColumn: absences
+
+		annotation SummarizationSetBy = Automatic
+
+	column G1
+		dataType: int64
+		lineageTag: 9c935fec-4e91-4bdc-9a32-d4080e682170
+		summarizeBy: none
+		sourceColumn: G1
+
+		annotation SummarizationSetBy = Automatic
+
+	column G2
+		dataType: int64
+		lineageTag: 44099c0d-65a9-4704-bec5-78a7f1f39e10
+		summarizeBy: none
+		sourceColumn: G2
+
+		annotation SummarizationSetBy = Automatic
+
+	column G3
+		dataType: int64
+		lineageTag: 24e76908-441c-4d5f-942e-0c2bdb864f60
+		summarizeBy: none
+		sourceColumn: G3
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_row
+		dataType: int64
+		lineageTag: c0d9d0b4-f35f-40db-bed2-b6dc85716c23
+		summarizeBy: none
+		sourceColumn: source_row
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject
+		dataType: string
+		lineageTag: 954333e4-99b3-4563-8020-df0b1edbb9d1
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
+	column record_id
+		dataType: string
+		lineageTag: d0fa72d4-2262-48be-826f-bc58b8b5a9cb
+		summarizeBy: none
+		sourceColumn: record_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_band
+		dataType: string
+		lineageTag: f71d8977-7818-4ecd-8450-e963c7273396
+		summarizeBy: none
+		sourceColumn: grade_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_group
+		dataType: string
+		lineageTag: a9cf14dd-d632-422a-8828-219399ba0adb
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column parent_edu_max
+		dataType: int64
+		lineageTag: 26ebf917-5743-4eb4-9850-5865d7f71ef0
+		summarizeBy: none
+		sourceColumn: parent_edu_max
+
+		annotation SummarizationSetBy = Automatic
+
+	column studytime_label
+		dataType: string
+		lineageTag: fca1a234-cef1-4eec-ac4a-b5331cf6d239
+		summarizeBy: none
+		sourceColumn: studytime_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_change
+		dataType: int64
+		lineageTag: 0049a89d-0e71-459b-904b-5324d1e0e9e3
+		summarizeBy: none
+		sourceColumn: grade_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column lower_grade
+		dataType: boolean
+		lineageTag: caddbe2e-148a-46b0-baaa-ebd10cd3a494
+		summarizeBy: none
+		sourceColumn: lower_grade
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_final
+		dataType: boolean
+		lineageTag: 7fa268c2-dcec-4ab1-8797-2e0a98bbfde7
+		summarizeBy: none
+		sourceColumn: zero_final
+
+		annotation SummarizationSetBy = Automatic
+
+	column zero_after_nonzero_G2
+		dataType: boolean
+		lineageTag: da2b7a00-80b6-46fd-8877-b757f3952228
+		summarizeBy: none
+		sourceColumn: zero_after_nonzero_G2
+
+		annotation SummarizationSetBy = Automatic
+
+	column school_name
+		dataType: string
+		lineageTag: 6785f9cc-280c-43e4-983d-138649257c58
+		summarizeBy: none
+		sourceColumn: school_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column support_screen
+		dataType: boolean
+		lineageTag: 91565c43-6bba-4a3c-bfca-c9d34ff9bd3f
+		summarizeBy: none
+		sourceColumn: support_screen
+
+		annotation SummarizationSetBy = Automatic
+
+	partition math = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "students_math_clean.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"school", type text}, {"sex", type text}, {"age", Int64.Type}, {"address", type text}, {"famsize", type text}, {"Pstatus", type text}, {"Medu", Int64.Type}, {"Fedu", Int64.Type}, {"Mjob", type text}, {"Fjob", type text}, {"reason", type text}, {"guardian", type text}, {"traveltime", Int64.Type}, {"studytime", Int64.Type}, {"failures", Int64.Type}, {"schoolsup", type text}, {"famsup", type text}, {"paid", type text}, {"activities", type text}, {"nursery", type text}, {"higher", type text}, {"internet", type text}, {"romantic", type text}, {"famrel", Int64.Type}, {"freetime", Int64.Type}, {"goout", Int64.Type}, {"Dalc", Int64.Type}, {"Walc", Int64.Type}, {"health", Int64.Type}, {"absences", Int64.Type}, {"G1", Int64.Type}, {"G2", Int64.Type}, {"G3", Int64.Type}, {"source_row", Int64.Type}, {"subject", type text}, {"record_id", type text}, {"grade_band", type text}, {"age_group", type text}, {"parent_edu_max", Int64.Type}, {"studytime_label", type text}, {"grade_change", Int64.Type}, {"lower_grade", type logical}, {"zero_final", type logical}, {"zero_after_nonzero_G2", type logical}, {"school_name", type text}, {"support_screen", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

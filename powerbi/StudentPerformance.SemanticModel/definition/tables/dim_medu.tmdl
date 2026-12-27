@@ -1,0 +1,14 @@
+table dim_medu
+	lineageTag: 812bd762-88f1-4960-b389-c26c94b447c6
+
+	column Medu
+		dataType: int64
+		lineageTag: 6eb8ba33-6f61-4635-ba85-c55bcc35c715
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Medu]
+
+	partition dim_medu = calculated
+		mode: import
+		source = DATATABLE("Medu", INTEGER, {{0}, {1}, {2}, {3}, {4}})
+

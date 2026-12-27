@@ -1,0 +1,48 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","math","port"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table math
+ref table port
+ref table dim_school
+ref table dim_sex
+ref table dim_age_group
+ref table dim_studytime
+ref table dim_grade_band
+ref table GradeStage
+ref table dim_medu
+ref table dim_fedu
+ref table dim_parent_edu
+ref table dim_failures
+ref table dim_goout
+ref table dim_dalc
+ref table dim_schoolsup
+ref table dim_paid
+ref table dim_famsup
+ref table dim_higher
+ref table Subject
+ref table Sensitivity
+ref table validation_checks
+ref table grade_band_lookup
+ref table dim_walc
+ref table dim_freetime
+ref table dim_famrel
+ref table dim_internet
+ref table dim_activities
+ref table dim_mjob
+ref table dim_fjob
+ref table dim_grade_change
+
+ref cultureInfo en-US
+

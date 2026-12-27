@@ -1,0 +1,14 @@
+table dim_famsup
+	lineageTag: 3062c1b6-6972-4f74-8cec-52ef0e82888a
+
+	column famsup
+		dataType: string
+		lineageTag: 75a79c3a-5425-49cd-8ee1-1bca20464360
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [famsup]
+
+	partition dim_famsup = calculated
+		mode: import
+		source = DATATABLE("famsup", STRING, {{"no"}, {"yes"}})
+

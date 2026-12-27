@@ -1,0 +1,14 @@
+table dim_freetime
+	lineageTag: a562f156-fd61-4bc3-83cc-312a88e39c18
+
+	column freetime
+		dataType: int64
+		lineageTag: 8f923d81-b552-4eb7-bc1d-cf0c16abc8ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [freetime]
+
+	partition dim_freetime = calculated
+		mode: import
+		source = DATATABLE("freetime", INTEGER, {{1}, {2}, {3}, {4}, {5}})
+

@@ -1,0 +1,22 @@
+table Subject
+	lineageTag: bbff3626-f8ca-4b05-8802-ded80f8b5886
+
+	column Subject
+		dataType: string
+		lineageTag: e174f4c1-62d7-4736-a3bd-95457bb694f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Subject]
+		sortByColumn: SubjectOrder
+
+	column SubjectOrder
+		dataType: int64
+		lineageTag: ba41bb68-6f24-491c-9afa-4c12eda696dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SubjectOrder]
+
+	partition Subject = calculated
+		mode: import
+		source = DATATABLE("Subject", STRING, "SubjectOrder", INTEGER, {{"Mathematics", 1}, {"Portuguese", 2}})
+

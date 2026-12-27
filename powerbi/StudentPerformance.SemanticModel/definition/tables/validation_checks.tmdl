@@ -1,0 +1,43 @@
+table validation_checks
+	lineageTag: a499536d-93bf-453e-8c4f-2ecaefdef94f
+
+	column check_id
+		dataType: int64
+		lineageTag: 2253e339-379f-4b99-aa2d-a697475e6e05
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [check_id]
+
+	column check_name
+		dataType: string
+		lineageTag: 4398792b-ac12-4c80-ba47-8a1dec3195e9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [check_name]
+		sortByColumn: check_id
+
+	column result
+		dataType: string
+		lineageTag: 59614b59-94e7-4fea-b341-a3cb1b808e03
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [result]
+
+	column status
+		dataType: string
+		lineageTag: ab03c3bb-1e6c-4f6f-a5c8-7cc7814281f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [status]
+
+	column notes
+		dataType: string
+		lineageTag: df6465f6-736c-48e5-bd66-aa4214119949
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [notes]
+
+	partition validation_checks = calculated
+		mode: import
+		source = DATATABLE("check_id", INTEGER, "check_name", STRING, "result", STRING, "status", STRING, "notes", STRING, {{1, "Mathematics records", "395", "Pass", "Matches cleaned Mathematics file"},{2, "Portuguese records", "649", "Pass", "Matches cleaned Portuguese file"},{3, "Missing values", "0", "Pass", "No nulls in either cleaned subject file"},{4, "Duplicate records", "0", "Pass", "No duplicate rows within each subject file"},{5, "Invalid categorical values", "0", "Pass", "Codes match the UCI attribute dictionary"},{6, "Out-of-range values", "0", "Pass", "Grades and ordinal scales are within range"},{7, "Removed rows", "0", "Pass", "Cleaning kept every original row"},{8, "Derived columns", "10", "Pass", "Grade band age group parent education and support flags"},{9, "Math zero G3 records", "38", "Note", "Included in main averages with a sensitivity check"},{10, "Portuguese zero G3 records", "15", "Note", "Included in main averages with a sensitivity check"},{11, "Math MS records", "46", "Note", "Small school cell so interpret MS Math cautiously"},{12, "Math age 19+ records", "29", "Note", "n under 30 so treat the average as unstable"}})
+

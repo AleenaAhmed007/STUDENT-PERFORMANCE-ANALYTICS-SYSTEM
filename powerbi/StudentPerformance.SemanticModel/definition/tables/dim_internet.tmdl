@@ -1,0 +1,14 @@
+table dim_internet
+	lineageTag: 9a23f404-9090-4185-b0ae-9d68688816d7
+
+	column internet
+		dataType: string
+		lineageTag: 37e3df93-ab09-4e49-96b1-a85376b24e64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [internet]
+
+	partition dim_internet = calculated
+		mode: import
+		source = DATATABLE("internet", STRING, {{"no"}, {"yes"}})
+

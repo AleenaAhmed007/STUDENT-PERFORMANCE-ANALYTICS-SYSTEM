@@ -1,0 +1,14 @@
+table dim_goout
+	lineageTag: b15a2a07-8646-47db-95c9-ec0b62208d1e
+
+	column goout
+		dataType: int64
+		lineageTag: d1574d81-1b92-4e12-acf1-3e2f1dcbd3cb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [goout]
+
+	partition dim_goout = calculated
+		mode: import
+		source = DATATABLE("goout", INTEGER, {{1}, {2}, {3}, {4}, {5}})
+

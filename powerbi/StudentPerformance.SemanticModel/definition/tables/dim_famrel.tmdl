@@ -1,0 +1,14 @@
+table dim_famrel
+	lineageTag: 2d8b611a-d2a4-46d1-8f01-cc0c08419037
+
+	column famrel
+		dataType: int64
+		lineageTag: f1caac7a-043d-49c6-9b63-0db7ee30aec4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [famrel]
+
+	partition dim_famrel = calculated
+		mode: import
+		source = DATATABLE("famrel", INTEGER, {{1}, {2}, {3}, {4}, {5}})
+

@@ -1,0 +1,22 @@
+table dim_grade_band
+	lineageTag: 72ecbb9c-b4ff-48fc-980c-668c7229d615
+
+	column grade_band
+		dataType: string
+		lineageTag: 0fa5967a-fe9c-4fee-9f6d-a743f17de978
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [grade_band]
+		sortByColumn: band_order
+
+	column band_order
+		dataType: int64
+		lineageTag: c4d1e839-1d96-4456-bb07-cfbc4a00d100
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [band_order]
+
+	partition dim_grade_band = calculated
+		mode: import
+		source = DATATABLE("grade_band", STRING, "band_order", INTEGER, {{"Fail (0-9)", 1}, {"Sufficient (10-11)", 2}, {"Satisfactory (12-13)", 3}, {"Good (14-15)", 4}, {"Excellent (16-20)", 5}})
+

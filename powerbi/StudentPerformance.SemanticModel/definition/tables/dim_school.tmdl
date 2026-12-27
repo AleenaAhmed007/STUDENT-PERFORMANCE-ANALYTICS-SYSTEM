@@ -1,0 +1,21 @@
+table dim_school
+	lineageTag: b910e0e6-f0e6-4da5-b926-ae360ed7eae3
+
+	column school
+		dataType: string
+		lineageTag: 770fb503-e269-42ae-86e8-9908806fc0ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [school]
+
+	column school_name
+		dataType: string
+		lineageTag: 1f676f87-ba0e-42f9-be4b-94d3b9bb6790
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [school_name]
+
+	partition dim_school = calculated
+		mode: import
+		source = DATATABLE("school", STRING, "school_name", STRING, {{"GP", "Gabriel Pereira"}, {"MS", "Mousinho da Silveira"}})
+

@@ -1,0 +1,14 @@
+table dim_higher
+	lineageTag: b030420a-cc13-4df5-ad5c-397e919db1e6
+
+	column higher
+		dataType: string
+		lineageTag: c55acc34-162c-449c-91db-63ec40e7dcd0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [higher]
+
+	partition dim_higher = calculated
+		mode: import
+		source = DATATABLE("higher", STRING, {{"no"}, {"yes"}})
+

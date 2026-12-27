@@ -1,0 +1,22 @@
+table dim_age_group
+	lineageTag: 776f0080-8780-4a35-a0fb-18c606882bc7
+
+	column age_group
+		dataType: string
+		lineageTag: b9296ad2-715f-4b43-9585-d8d84c18ddc0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [age_group]
+		sortByColumn: age_order
+
+	column age_order
+		dataType: int64
+		lineageTag: 861715b8-7f5a-4fd6-baa9-57ce96272483
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [age_order]
+
+	partition dim_age_group = calculated
+		mode: import
+		source = DATATABLE("age_group", STRING, "age_order", INTEGER, {{"15-16", 1}, {"17-18", 2}, {"19+", 3}})
+

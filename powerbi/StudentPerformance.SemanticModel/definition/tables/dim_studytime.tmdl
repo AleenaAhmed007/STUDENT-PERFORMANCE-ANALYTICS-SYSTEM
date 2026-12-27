@@ -1,0 +1,22 @@
+table dim_studytime
+	lineageTag: 6c838426-8182-4a18-8ecf-38d3060abcc9
+
+	column studytime
+		dataType: int64
+		lineageTag: b40b1355-f853-4961-9251-de0cc998d8b9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [studytime]
+
+	column studytime_label
+		dataType: string
+		lineageTag: 61e3b670-7f1c-4b3d-832e-cf3ab5540016
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [studytime_label]
+		sortByColumn: studytime
+
+	partition dim_studytime = calculated
+		mode: import
+		source = DATATABLE("studytime", INTEGER, "studytime_label", STRING, {{1, "<2h"}, {2, "2-5h"}, {3, "5-10h"}, {4, ">10h"}})
+

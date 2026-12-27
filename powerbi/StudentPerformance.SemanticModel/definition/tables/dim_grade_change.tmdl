@@ -1,0 +1,14 @@
+table dim_grade_change
+	lineageTag: 198d57eb-de14-40ed-b336-43b2bf7994ae
+
+	column grade_change
+		dataType: int64
+		lineageTag: aef86965-a93d-45b2-8859-69415fed6299
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [grade_change]
+
+	partition dim_grade_change = calculated
+		mode: import
+		source = DATATABLE("grade_change", INTEGER, {{-12}, {-11}, {-10}, {-9}, {-8}, {-7}, {-6}, {-5}, {-4}, {-3}, {-2}, {-1}, {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12}})
+

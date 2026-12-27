@@ -1,0 +1,14 @@
+table dim_failures
+	lineageTag: f51599c2-2498-4b55-b8ac-9f126861f448
+
+	column failures
+		dataType: int64
+		lineageTag: 2c6b616a-53d9-40c1-97e5-3135160e4c38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [failures]
+
+	partition dim_failures = calculated
+		mode: import
+		source = DATATABLE("failures", INTEGER, {{0}, {1}, {2}, {3}})
+

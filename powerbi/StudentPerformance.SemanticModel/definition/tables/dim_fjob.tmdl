@@ -1,0 +1,14 @@
+table dim_fjob
+	lineageTag: d5ce29a9-294f-4c2e-af22-dfdcc9479d73
+
+	column Fjob
+		dataType: string
+		lineageTag: 8e2e8e47-5ad6-41cc-be19-1090db267bee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fjob]
+
+	partition dim_fjob = calculated
+		mode: import
+		source = DATATABLE("Fjob", STRING, {{"at_home"}, {"health"}, {"other"}, {"services"}, {"teacher"}})
+

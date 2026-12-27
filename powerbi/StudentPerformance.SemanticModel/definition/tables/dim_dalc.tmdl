@@ -1,0 +1,14 @@
+table dim_dalc
+	lineageTag: 499b0c71-e0f8-4fd9-a4b3-f59d19730ec2
+
+	column Dalc
+		dataType: int64
+		lineageTag: d0b93ace-9d8d-45b8-8522-90d8dd0609f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dalc]
+
+	partition dim_dalc = calculated
+		mode: import
+		source = DATATABLE("Dalc", INTEGER, {{1}, {2}, {3}, {4}, {5}})
+

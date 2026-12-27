@@ -1,0 +1,22 @@
+table Sensitivity
+	lineageTag: c9fbb874-50a1-4ffd-beb3-cc4d27b43f7a
+
+	column Metric
+		dataType: string
+		lineageTag: ba1874be-2d15-4f85-bef7-c1d2a7b15882
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+		sortByColumn: MetricOrder
+
+	column MetricOrder
+		dataType: int64
+		lineageTag: e978f63e-ac2e-44eb-ac03-7582eaf4b2f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MetricOrder]
+
+	partition Sensitivity = calculated
+		mode: import
+		source = DATATABLE("Metric", STRING, "MetricOrder", INTEGER, {{"All records", 1}, {"Excluding G3 = 0", 2}})
+

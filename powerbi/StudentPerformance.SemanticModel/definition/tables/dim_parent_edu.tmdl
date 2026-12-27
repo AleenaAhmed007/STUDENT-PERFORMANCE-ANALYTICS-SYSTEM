@@ -1,0 +1,14 @@
+table dim_parent_edu
+	lineageTag: 0fb72b12-43cc-4ed4-b28a-62f0126a3ca5
+
+	column parent_edu_max
+		dataType: int64
+		lineageTag: 6cd8f35d-5b68-4c83-942c-43a18f0941c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [parent_edu_max]
+
+	partition dim_parent_edu = calculated
+		mode: import
+		source = DATATABLE("parent_edu_max", INTEGER, {{0}, {1}, {2}, {3}, {4}})
+

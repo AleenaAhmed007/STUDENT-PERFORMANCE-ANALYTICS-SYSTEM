@@ -1,0 +1,14 @@
+table dim_paid
+	lineageTag: 81630a0e-0241-410f-ab4f-708fa8171b38
+
+	column paid
+		dataType: string
+		lineageTag: 63ef05f7-9c46-4c6a-8b58-c5c52ba1f8ed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [paid]
+
+	partition dim_paid = calculated
+		mode: import
+		source = DATATABLE("paid", STRING, {{"no"}, {"yes"}})
+

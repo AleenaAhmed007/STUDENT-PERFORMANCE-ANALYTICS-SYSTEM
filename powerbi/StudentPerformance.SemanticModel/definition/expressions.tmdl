@@ -1,0 +1,5 @@
+expression DataFolder = "T:\Student_Performance_Analytics\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f9ceb9ef-e547-42d3-81ae-4dfc485d4e15
+
+	annotation PBI_ResultType = Text
+

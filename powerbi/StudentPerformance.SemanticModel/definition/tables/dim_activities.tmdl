@@ -1,0 +1,14 @@
+table dim_activities
+	lineageTag: 737b76a4-1184-473e-a343-b400bda10afc
+
+	column activities
+		dataType: string
+		lineageTag: 52659929-f477-4b5e-b5c3-fafe091c64c1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [activities]
+
+	partition dim_activities = calculated
+		mode: import
+		source = DATATABLE("activities", STRING, {{"no"}, {"yes"}})
+

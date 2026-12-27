@@ -1,0 +1,43 @@
+table grade_band_lookup
+	lineageTag: a1b40174-2245-40e2-bf20-9ad89c0d2449
+
+	column grade_band
+		dataType: string
+		lineageTag: a97e3427-48a9-4593-bb7f-7b74f0c93ced
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [grade_band]
+		sortByColumn: band_order
+
+	column band_order
+		dataType: int64
+		lineageTag: 6da11d36-1a15-4fd0-bf63-07cfad35ed2f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [band_order]
+
+	column g3_min
+		dataType: int64
+		lineageTag: d198db2a-1519-4d2c-a104-3d99eb657d0f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [g3_min]
+
+	column g3_max
+		dataType: int64
+		lineageTag: 83b4bfb7-c633-4e1f-b93b-5b1eee1e0fed
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [g3_max]
+
+	column band_definition
+		dataType: string
+		lineageTag: 9b342dfd-d227-4de9-a7ef-cde977019335
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [band_definition]
+
+	partition grade_band_lookup = calculated
+		mode: import
+		source = DATATABLE("grade_band", STRING, "band_order", INTEGER, "g3_min", INTEGER, "g3_max", INTEGER, "band_definition", STRING, {{"Fail (0-9)", 1, 0, 9, "Final grade below the pass mark of 10"},{"Sufficient (10-11)", 2, 10, 11, "Pass band on the 0-20 scale"},{"Satisfactory (12-13)", 3, 12, 13, "Mid pass band"},{"Good (14-15)", 4, 14, 15, "Upper pass band"},{"Excellent (16-20)", 5, 16, 20, "Highest band on the 0-20 scale"}})
+

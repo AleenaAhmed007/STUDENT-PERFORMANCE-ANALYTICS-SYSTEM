@@ -1,0 +1,184 @@
+relationship 730fbcd4-1b83-4471-8407-b06b9850b0db
+	fromColumn: math.school
+	toColumn: dim_school.school
+
+relationship 1978d048-2d3f-4cad-b2c4-3bee724f6eb7
+	fromColumn: math.sex
+	toColumn: dim_sex.sex
+
+relationship 5664d6ff-72b2-42fc-a3de-9ec930fee20d
+	fromColumn: math.age_group
+	toColumn: dim_age_group.age_group
+
+relationship fd1212a9-35af-4240-91ca-a3274ba8efaa
+	fromColumn: math.studytime
+	toColumn: dim_studytime.studytime
+
+relationship a0421c76-6eb0-44ee-99c5-1d1f3288f262
+	fromColumn: math.grade_band
+	toColumn: dim_grade_band.grade_band
+
+relationship 6fb4c284-0750-4c8f-84e6-300d1b3c3410
+	fromColumn: math.Medu
+	toColumn: dim_medu.Medu
+
+relationship c14bcf8f-51c0-400d-b7d1-767678ca2b35
+	fromColumn: math.Fedu
+	toColumn: dim_fedu.Fedu
+
+relationship cd453b79-b90f-4416-a3ea-888139d39175
+	fromColumn: math.parent_edu_max
+	toColumn: dim_parent_edu.parent_edu_max
+
+relationship 66d8031c-25c3-4121-baaa-f791c4e59a8b
+	fromColumn: math.failures
+	toColumn: dim_failures.failures
+
+relationship 38a7706c-7b4e-422c-8288-ac7028c3d899
+	fromColumn: math.goout
+	toColumn: dim_goout.goout
+
+relationship c13c97d4-082c-4a14-82bd-25b6a9ecf68e
+	fromColumn: math.Dalc
+	toColumn: dim_dalc.Dalc
+
+relationship 8669ee3a-29bd-41bf-b8dc-138ceb5b51e3
+	fromColumn: math.schoolsup
+	toColumn: dim_schoolsup.schoolsup
+
+relationship c3836261-58e6-4171-81e3-371e49062f1d
+	fromColumn: math.paid
+	toColumn: dim_paid.paid
+
+relationship e9af2108-4a61-452b-b438-7d0ec2d0361d
+	fromColumn: math.famsup
+	toColumn: dim_famsup.famsup
+
+relationship d87bcac8-fecb-4e67-98fc-a71cedcdeba1
+	fromColumn: math.higher
+	toColumn: dim_higher.higher
+
+relationship 32d5a0c8-7119-4d68-968f-0034945b22a9
+	fromColumn: port.school
+	toColumn: dim_school.school
+
+relationship 16e3e118-8433-4f3c-8d99-dcf5eec84c27
+	fromColumn: port.sex
+	toColumn: dim_sex.sex
+
+relationship f8dc7042-31e8-495f-9e33-651c7728868c
+	fromColumn: port.age_group
+	toColumn: dim_age_group.age_group
+
+relationship fb44e25a-40f0-4f17-88c2-f1303ce46421
+	fromColumn: port.studytime
+	toColumn: dim_studytime.studytime
+
+relationship fc3f6193-10cc-4fc9-9b5e-46df9ca0a49b
+	fromColumn: port.grade_band
+	toColumn: dim_grade_band.grade_band
+
+relationship 3fd774c8-184f-4b9b-949e-a1e1d733ac03
+	fromColumn: port.Medu
+	toColumn: dim_medu.Medu
+
+relationship 29822228-fa33-4461-a51d-ff1c04df92cb
+	fromColumn: port.Fedu
+	toColumn: dim_fedu.Fedu
+
+relationship 68c078ed-96c4-4482-ac82-15d577f9174d
+	fromColumn: port.parent_edu_max
+	toColumn: dim_parent_edu.parent_edu_max
+
+relationship 916d809d-8917-4d21-aa48-6d75646ce286
+	fromColumn: port.failures
+	toColumn: dim_failures.failures
+
+relationship 1ee9633e-ba54-45f1-98c1-765d8eefb4f5
+	fromColumn: port.goout
+	toColumn: dim_goout.goout
+
+relationship 3fbe0bd7-4af8-402b-bcf3-2637d9fdac7d
+	fromColumn: port.Dalc
+	toColumn: dim_dalc.Dalc
+
+relationship 42fbfa4e-5f09-4bb3-a50b-08ff820e5cea
+	fromColumn: port.schoolsup
+	toColumn: dim_schoolsup.schoolsup
+
+relationship c3d54b87-0368-49cc-978b-f9f8e4de5449
+	fromColumn: port.paid
+	toColumn: dim_paid.paid
+
+relationship e31c99c8-3a99-4551-827f-d1b562ad63e9
+	fromColumn: port.famsup
+	toColumn: dim_famsup.famsup
+
+relationship dfebcacb-2aae-444d-972b-90d6d7bec85b
+	fromColumn: port.higher
+	toColumn: dim_higher.higher
+
+relationship Relationship
+	fromColumn: math.Walc
+	toColumn: dim_walc.Walc
+
+relationship 'Relationship 1'
+	fromColumn: port.Walc
+	toColumn: dim_walc.Walc
+
+relationship 'Relationship 2'
+	fromColumn: math.freetime
+	toColumn: dim_freetime.freetime
+
+relationship 'Relationship 3'
+	fromColumn: port.freetime
+	toColumn: dim_freetime.freetime
+
+relationship 'Relationship 4'
+	fromColumn: math.famrel
+	toColumn: dim_famrel.famrel
+
+relationship 'Relationship 5'
+	fromColumn: port.famrel
+	toColumn: dim_famrel.famrel
+
+relationship 'Relationship 6'
+	fromColumn: math.internet
+	toColumn: dim_internet.internet
+
+relationship 'Relationship 7'
+	fromColumn: port.internet
+	toColumn: dim_internet.internet
+
+relationship 'Relationship 8'
+	fromColumn: math.activities
+	toColumn: dim_activities.activities
+
+relationship 'Relationship 9'
+	fromColumn: port.activities
+	toColumn: dim_activities.activities
+
+relationship 'Relationship 10'
+	fromColumn: math.Mjob
+	toColumn: dim_mjob.Mjob
+
+relationship 'Relationship 11'
+	fromColumn: port.Mjob
+	toColumn: dim_mjob.Mjob
+
+relationship 'Relationship 12'
+	fromColumn: math.Fjob
+	toColumn: dim_fjob.Fjob
+
+relationship 'Relationship 13'
+	fromColumn: port.Fjob
+	toColumn: dim_fjob.Fjob
+
+relationship 'Relationship 14'
+	fromColumn: math.grade_change
+	toColumn: dim_grade_change.grade_change
+
+relationship 'Relationship 15'
+	fromColumn: port.grade_change
+	toColumn: dim_grade_change.grade_change
+

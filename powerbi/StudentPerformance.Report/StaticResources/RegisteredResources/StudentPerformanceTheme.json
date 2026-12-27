@@ -1,0 +1,30 @@
+{
+  "name": "StudentPerformanceTheme",
+  "dataColors": [
+    "#15C6F4",
+    "#E66C37",
+    "#7C5CFF",
+    "#F4D35E",
+    "#00DBBC",
+    "#FF6B8A",
+    "#8BE0FF",
+    "#FFB086"
+  ],
+  "foreground": "#E8F4FF",
+  "foregroundNeutralSecondary": "#C5D5E4",
+  "background": "#0B1220",
+  "backgroundLight": "#152033",
+  "tableAccent": "#15C6F4",
+  "good": "#00DBBC",
+  "neutral": "#F4D35E",
+  "bad": "#FF6B8A",
+  "maximum": "#15C6F4",
+  "center": "#F4D35E",
+  "minimum": "#E66C37",
+  "textClasses": {
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#E8F4FF" },
+    "title": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#E8F4FF" },
+    "header": { "fontSize": 11, "fontFace": "Segoe UI Semibold", "color": "#E8F4FF" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#D5E6F5" }
+  }
+}

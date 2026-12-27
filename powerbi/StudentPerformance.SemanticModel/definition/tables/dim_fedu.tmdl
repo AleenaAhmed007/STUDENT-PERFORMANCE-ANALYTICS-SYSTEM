@@ -1,0 +1,14 @@
+table dim_fedu
+	lineageTag: 61eb3cd6-5653-4010-9b19-4d7d353f34df
+
+	column Fedu
+		dataType: int64
+		lineageTag: e2c05444-0012-48dc-8591-cfbed14179a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fedu]
+
+	partition dim_fedu = calculated
+		mode: import
+		source = DATATABLE("Fedu", INTEGER, {{0}, {1}, {2}, {3}, {4}})
+

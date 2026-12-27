@@ -1,0 +1,22 @@
+table GradeStage
+	lineageTag: 79be9ef4-c6a2-4cea-9fa7-4f12e414b0fa
+
+	column Stage
+		dataType: string
+		lineageTag: 71dbcafa-0c66-425d-bdfb-5f75b72ef6aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+		sortByColumn: StageOrder
+
+	column StageOrder
+		dataType: int64
+		lineageTag: 0c45eda7-4a52-4e0d-a11e-c0fb2c67f72a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StageOrder]
+
+	partition GradeStage = calculated
+		mode: import
+		source = DATATABLE("Stage", STRING, "StageOrder", INTEGER, {{"G1", 1}, {"G2", 2}, {"G3", 3}})
+

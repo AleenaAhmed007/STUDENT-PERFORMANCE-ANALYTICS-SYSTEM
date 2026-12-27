@@ -1,0 +1,14 @@
+table dim_schoolsup
+	lineageTag: 953fc5f2-50e6-4155-b719-369f676de3dc
+
+	column schoolsup
+		dataType: string
+		lineageTag: 276ba252-1d07-454b-9364-e815a8588fb1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [schoolsup]
+
+	partition dim_schoolsup = calculated
+		mode: import
+		source = DATATABLE("schoolsup", STRING, {{"no"}, {"yes"}})
+

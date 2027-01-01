@@ -59,7 +59,7 @@ with two:
             text += f"Without final grades of 0 the gap is {g0:+.2f} ({l0:.2f} to {h0:.2f}). "
         if min(len(a), len(b)) < D.MIN_N:
             text += f"One group has fewer than {D.MIN_N} records, so treat this as unstable. "
-        ui.html(f'<div class="insight">{text}Even a clear gap is an association. It does not show that one thing causes the other.</div>')
+        ui.insight_box(f"{text}Even a clear gap is an association. It does not show that one thing causes the other.")
 
 with all_:
     gaps = D.gap_table(df)

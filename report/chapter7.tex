@@ -1,0 +1,520 @@
+% ==========================================
+% CHAPTER 7: STREAMLIT APPLICATION
+% ==========================================
+
+\chapter{Streamlit Application for Academic Outcomes}
+\label{ch:streamlit}
+
+\section{Introduction}
+
+This chapter describes the interactive web application built
+for the Student Performance \& Academic Outcomes Analytics
+System. The application is Part E of the project. It was
+developed in Python using Streamlit and uses the same cleaned
+Mathematics and Portuguese files that were prepared in
+Chapter 2.
+
+The purpose of the application is to let a user explore the
+results in a web browser without writing code. It complements
+the Power BI report by adding custom group comparisons,
+an adjustable support screen, data download, and validation
+of an uploaded file.
+
+The application follows the same interpretation rules as the
+earlier chapters. Mathematics and Portuguese are kept separate,
+and all results are presented as associations rather than
+causes or predictions.
+
+\section{Tools and Libraries}
+
+The following tools and Python libraries were used:
+
+\begin{itemize}
+    \item \textbf{Streamlit:} Pages, navigation, filters, and
+    other interactive controls.
+    \item \textbf{Plotly:} Interactive charts with tooltips,
+    animation, and selection.
+    \item \textbf{Pandas:} Data loading, filtering, grouping,
+    and aggregation.
+    \item \textbf{NumPy:} Confidence intervals and bootstrap
+    resampling.
+    \item \textbf{HTML and CSS:} Styling of page banners, KPI
+    cards, and insight boxes.
+\end{itemize}
+
+\section{Design Decisions}
+
+The application follows the decisions already used in the
+earlier chapters:
+
+\begin{itemize}
+    \item One row is one student--subject record. The two
+    subjects are shown side by side and are never added
+    together as unique students.
+
+    \item Grade bands, the lower-grade rule (G3 $\leq$ 9), and
+    the KPI definitions are the same as in the Python notebook,
+    the SQL database, and the Power BI report.
+
+    \item Groups with fewer than 30 records are marked as
+    unstable. In grouped charts, groups with fewer than 5
+    records are hidden.
+
+    \item Final grades of zero are kept by default. A filter
+    allows the user to exclude them and check whether a pattern
+    still holds.
+
+    \item Each subject keeps one colour on every page.
+    Mathematics is shown in indigo and Portuguese in teal. Red
+    highlights the lower-grade range and negative grade changes.
+\end{itemize}
+
+The subject colours are different from those in the Power BI
+report. Therefore, the legend should be checked when the two
+interfaces are compared.
+
+\section{Application Structure}
+
+The code is divided into small modules so that data rules,
+charts, and page content remain separate. Table~\ref{tab:st-structure}
+describes the main files.
+
+\begin{table}[H]
+\centering
+\caption{Structure of the Streamlit Application}
+\label{tab:st-structure}
+\small
+\begin{tabular}{|p{4.2cm}|p{9cm}|}
+\hline
+\textbf{File or Folder} & \textbf{Purpose} \\
+\hline
+app.py & Starts the application, defines the navigation, and applies the shared filters. \\
+\hline
+utils/data.py & Loads the data and contains the cleaning rules, validation checks, KPIs, and statistics. \\
+\hline
+utils/charts.py & Contains the functions that create the Plotly charts. \\
+\hline
+utils/ui.py & Contains the page banners, KPI cards, chart panels, and sidebar filters. \\
+\hline
+utils/theme.py & Stores the chart colours and common chart style. \\
+\hline
+views/ & Contains one Python file for each of the eight pages. \\
+\hline
+.streamlit/config.toml & Stores the application theme. \\
+\hline
+requirements.txt & Lists the required Python libraries. \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Data Loading and Processing}
+
+The application reads the following files from the processed
+data directory:
+
+\begin{itemize}
+    \item \texttt{students\_math\_clean.csv}: 395 Mathematics records.
+    \item \texttt{students\_portuguese\_clean.csv}: 649 Portuguese records.
+    \item \texttt{reconciliation\_checks.csv}: reference values from
+    the Python notebook.
+    \item \texttt{metric\_dictionary.csv}: definitions of the
+    project metrics.
+\end{itemize}
+
+The two raw UCI files are also read, but only to run the data
+quality checks. They are not modified.
+
+Loaded tables are stored using Streamlit's data cache. This
+avoids reading the same files again each time the user changes
+a filter. The loading function is shown below:
+
+{\small
+\begin{verbatim}
+@st.cache_data(show_spinner="Loading records...")
+def load_clean():
+    frames = [pd.read_csv(PROCESSED / CLEAN_FILES[s])
+              for s in SUBJECTS]
+    return add_app_columns(pd.concat(frames, ignore_index=True))
+\end{verbatim}
+}
+
+The records are placed in one table with a subject label so
+that the same filters can be applied to both subjects. All
+measures are still calculated separately for each subject. One
+helper column, the absence group, is created for charts and is
+not included in the downloaded file.
+
+\section{Key Performance Indicators}
+
+Six KPI cards are shown on the Home and Academic Performance
+pages. Each card displays separate Mathematics and Portuguese
+values. Table~\ref{tab:st-kpis} presents the unfiltered results.
+
+\begin{table}[H]
+\centering
+\caption{Unfiltered KPI Results in the Streamlit Application}
+\label{tab:st-kpis}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Measure} & \textbf{Mathematics} & \textbf{Portuguese} \\
+\hline
+Student records & 395 & 649 \\
+Average final grade & 10.42 & 11.91 \\
+Median final grade & 11.0 & 12.0 \\
+Lower-grade share (G3 $\leq$ 9) & 32.9\% & 15.4\% \\
+Average absences & 5.71 & 3.66 \\
+Average change, G1 to G3 & $-0.49$ & $+0.51$ \\
+\hline
+\end{tabular}
+\end{table}
+
+When a filter is active, each card also shows the unfiltered
+value. This allows the selected group to be compared with all
+records of the same subject.
+
+\section{Filters and Interaction}
+
+The sidebar contains eight shared filters, which are listed in
+Table~\ref{tab:st-filters}. The selected values are kept when
+the user moves to another page.
+
+\begin{table}[H]
+\centering
+\caption{Sidebar Filters}
+\label{tab:st-filters}
+\small
+\begin{tabular}{|p{4.2cm}|p{9cm}|}
+\hline
+\textbf{Filter} & \textbf{Options} \\
+\hline
+Subject & Both, Mathematics, or Portuguese. \\
+\hline
+School & Gabriel Pereira and Mousinho da Silveira. \\
+\hline
+Sex & Female and male. \\
+\hline
+Age group & 15--16, 17--18, and 19+. \\
+\hline
+Weekly study time & Less than 2 hours, 2--5 hours, 5--10 hours, and more than 10 hours. \\
+\hline
+Past failures & All, none, or one or more. \\
+\hline
+Absences & A range from 0 to 75. \\
+\hline
+Exclude final grades of 0 & On or off. \\
+\hline
+\end{tabular}
+\end{table}
+
+The sidebar also shows how many records match the selection and
+provides a \textbf{Reset filters} button. If no records match,
+the application displays a message instead of an empty chart.
+If a subject has fewer than 30 matching records, a warning is
+shown.
+
+Other interactive features include chart tooltips, an animated
+grade chart, selectable grade-band segments, and expandable
+tables containing the numbers behind many of the charts.
+
+\section{Application Pages}
+
+The application contains eight pages. The screenshots in this
+section show the unfiltered application.
+
+\subsection{Home}
+
+The Home page introduces the project and provides links to the
+analysis pages. Figure~\ref{fig:st-home} shows the main part of
+the page.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_home.png}
+\caption{Home page of the Streamlit application}
+\label{fig:st-home}
+\end{figure}
+
+Each dot in the main chart represents one record. Portuguese
+records are placed above the line and Mathematics records below
+it. The \textbf{Play} button moves the records from G1 to G2 and
+then to G3.
+
+The animation makes the increase in zero grades visible. In
+Mathematics, records with a grade of zero increase from 0 in G1
+to 38 in G3. In Portuguese, they increase from 1 to 15. The
+dataset does not record the reason for these zero grades.
+
+\subsection{Academic Performance}
+
+This page examines grade distributions, grade bands, and
+progression during the year. Figure~\ref{fig:st-performance}
+shows the KPI cards and the final-grade distribution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_performance.png}
+\caption{Academic Performance page}
+\label{fig:st-performance}
+\end{figure}
+
+The user can switch the distribution between G1, G2, and G3.
+Selecting a segment in the grade-band chart opens a short
+comparison between that band and all records of the same subject
+in view.
+
+A flow chart shows how records move between grade bands across
+the three periods. In Mathematics, 142 records started in the
+0--9 range. Of these, 104 also finished in that range, while 38
+finished with a grade of 10 or above. Another 26 records started
+at 10 or above and finished in the 0--9 range.
+
+\subsection{Study Habits and Attendance}
+
+This page contains three tabs: study time and failures,
+absences, and activities and free time.
+Figure~\ref{fig:st-habits} shows the study-time comparison.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_habits.png}
+\caption{Study Habits and Attendance page}
+\label{fig:st-habits}
+\end{figure}
+
+Faint dots represent individual records, while larger markers
+show group means with 95\% confidence intervals. A hollow marker
+identifies a group with fewer than 30 records.
+
+Mathematics records with 5--10 hours of weekly study have a mean
+final grade of 11.40, compared with 10.05 for less than 2 hours.
+The corresponding Portuguese means are 13.23 and 10.84. Studying
+for more than 10 hours is not associated with a higher mean than
+studying for 5--10 hours. Study time is self-reported.
+
+\subsection{Student and Family Context}
+
+This page covers parental education and occupation, educational
+support, school, sex, and age group. Figure~\ref{fig:st-family}
+shows the support comparison.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_family.png}
+\caption{Student and Family Context page}
+\label{fig:st-family}
+\end{figure}
+
+The chart compares the mean final grades of records with
+\textit{yes} and \textit{no} answers. Records with school support
+have a lower mean final grade in both subjects. This does not show
+that support is ineffective, because support may be provided to
+students who already experience academic difficulty.
+
+\subsection{Lower-Grade Profiles}
+
+This page examines indicators that occur together among records
+with a final grade from 0 to 9. It also contains the academic
+support screen introduced in Chapter 4.
+Figure~\ref{fig:st-screen} shows the support screen.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_support_screen.png}
+\caption{Support screen on the Lower-Grade Profiles page}
+\label{fig:st-screen}
+\end{figure}
+
+The default rule selects records with G3 $\leq$ 9 and either
+absences at or above the subject's 75th percentile or at least
+one past failure. It selects 76 of 395 Mathematics records and
+66 of 649 Portuguese records, which matches the Python results.
+
+The thresholds can be adjusted, and the page states when the
+project defaults have been changed. A table below the rule shows
+the share of records selected by sex, school, address, and age
+group so that uneven effects can be reviewed. The screen is a
+discussion aid and not a diagnosis or prediction.
+
+\subsection{Compare Anything}
+
+This page allows the user to create comparisons that were not
+prepared in advance. It can compare one factor with an outcome,
+compare two custom groups, or rank several factors by the size
+of their grade difference. Figure~\ref{fig:st-compare} shows a
+comparison of two groups.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_compare.png}
+\caption{Two-group comparison on the Compare Anything page}
+\label{fig:st-compare}
+\end{figure}
+
+For two selected groups, the application calculates the mean
+difference, a 95\% bootstrap confidence interval, and Cohen's
+$d$. The interval uses 2,000 resamples and a fixed random seed,
+so the same selection gives the same result.
+
+In the example, Mathematics records without a past failure have
+a mean final grade of 11.25, compared with 7.27 for records with
+one or more failures. The difference is 3.99 points, with a 95\%
+interval from 2.93 to 5.10 and a Cohen's $d$ of 0.90. When final
+grades of zero are excluded, the difference decreases to 2.37
+points.
+
+\subsection{Findings and Recommendations}
+
+This page summarizes eight findings together with their evidence
+and cautions. Figure~\ref{fig:st-findings} shows the finding
+cards.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_findings.png}
+\caption{Findings and Recommendations page}
+\label{fig:st-findings}
+\end{figure}
+
+Past failures show the widest grade difference among the findings
+on this page. The share of records in the 0--9 range is 25\%
+without a past failure and 63\% with one or more failures in
+Mathematics. In Portuguese, the corresponding shares are 9\% and
+49\%.
+
+The page also lists recommendations for discussion, project
+limitations, and guidance for responsible use. It always uses
+the complete project dataset, so the sidebar filters cannot
+change the stated conclusions.
+
+\subsection{Data, Quality and Download}
+
+This page provides access to the records and the checks behind
+the application. Figure~\ref{fig:st-quality} shows the quality
+checks.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_quality.png}
+\caption{Quality checks on the Data, Quality and Download page}
+\label{fig:st-quality}
+\end{figure}
+
+The page contains four tabs:
+
+\begin{itemize}
+    \item \textbf{Preview and download:} Displays the filtered
+    records and exports them as a CSV file.
+    \item \textbf{Quality checks:} Checks the raw files and
+    compares the application results with the reference values.
+    \item \textbf{Definitions:} Lists the metrics, grade bands,
+    and available fields.
+    \item \textbf{Upload your own:} Accepts another CSV file
+    with the same 33 columns.
+\end{itemize}
+
+An uploaded file is checked for missing columns, unexpected
+categories, and values outside the accepted ranges. It can be
+analyzed only after these checks are passed. The application
+does not save the file to the project folder, and it is used
+only during the current session.
+
+\section{Testing and Reconciliation}
+
+The application was tested to confirm that its pages load
+correctly and that its results agree with the earlier modules.
+Table~\ref{tab:st-tests} summarizes the checks.
+
+\begin{table}[H]
+\centering
+\caption{Streamlit Application Test Results}
+\label{tab:st-tests}
+\small
+\begin{tabular}{|p{4.4cm}|p{8.8cm}|}
+\hline
+\textbf{Test} & \textbf{Result} \\
+\hline
+Page loading & All eight pages loaded without errors, both with and without active filters. \\
+\hline
+Reconciliation & All 16 compared values matched the Python reference file. \\
+\hline
+Raw data quality & No missing values, duplicate rows, unknown categories, or out-of-range values were found. \\
+\hline
+Empty selection & A message was displayed when no records matched the filters. \\
+\hline
+Valid upload data & The Mathematics source data passed validation and reproduced the same six KPIs. \\
+\hline
+Invalid upload data & A missing column, an unknown category, an out-of-range grade, and an empty file were all rejected. \\
+\hline
+\end{tabular}
+\end{table}
+
+A filter test was also performed by selecting Gabriel Pereira
+in the School filter. Figure~\ref{fig:st-filtered} shows the
+result.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{streamlit/st_filtered.png}
+\caption{KPI cards after filtering by Gabriel Pereira}
+\label{fig:st-filtered}
+\end{figure}
+
+Mathematics records changed from 395 to 349, and the mean final
+grade changed from 10.42 to 10.49. Portuguese records changed
+from 649 to 423, and the mean final grade changed from 11.91 to
+12.58. These values match the Power BI filter test in Chapter 6.
+
+\section{Running the Application}
+
+The application requires Python 3.10 or a newer version. The
+project folders must be kept together because the application
+reads files from the data directory. It can be started with the
+following commands:
+
+{\small
+\begin{verbatim}
+cd streamlit_app
+pip install -r requirements.txt
+streamlit run app.py
+\end{verbatim}
+}
+
+The application then opens in a web browser at
+\texttt{http://localhost:8501}.
+
+\section{Limitations}
+
+The application has the same analytical limits as the earlier
+chapters, together with the following application limits:
+
+\begin{itemize}
+    \item The same student may appear in both subject files.
+    Therefore, the two record counts must not be interpreted as
+    a number of unique students.
+    \item Combining several filters can produce small groups
+    with unstable averages.
+    \item Comparing many factors increases the possibility that
+    some differences appear by chance.
+    \item The data preview contains individual records without
+    names. It should be handled carefully because combined
+    attributes may still identify a person.
+    \item The application runs locally and does not include user
+    accounts or access control. These would be required before
+    it is used with real school records.
+    \item The results describe two schools during the 2005--2006
+    academic year and may not represent other schools or periods.
+\end{itemize}
+
+\section{Chapter Summary}
+
+This chapter presented an eight-page Streamlit application for
+exploring the Mathematics and Portuguese records. The application
+provides six KPIs, eight shared filters, interactive charts,
+custom group comparisons, an adjustable support screen, CSV
+download, and validation of uploaded files.
+
+All 16 compared values matched the Python reference results, and
+the school filter produced the same values as the Power BI
+report. The application therefore provides another consistent way
+to explore the project findings while keeping sample sizes,
+uncertainty, and interpretation limits visible to the user.

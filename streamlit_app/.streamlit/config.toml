@@ -1,16 +1,21 @@
 [theme]
 base = "light"
 primaryColor = "#4f46e5"
-backgroundColor = "#f5f7fb"
+backgroundColor = "#f4f6fb"
 secondaryBackgroundColor = "#e9edf5"
 textColor = "#16213a"
 borderColor = "#dbe1ec"
 baseRadius = "0.6rem"
 showWidgetBorder = true
+# Falls back to the default font when the computer is offline
+headingFont = "'Bricolage Grotesque':https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap, sans-serif"
 
 [theme.sidebar]
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f0f3f9"
+backgroundColor = "#141b34"
+secondaryBackgroundColor = "#222b4d"
+textColor = "#e6eaf7"
+borderColor = "#3a4570"
+primaryColor = "#a9a4ff"
 
 [client]
 toolbarMode = "minimal"

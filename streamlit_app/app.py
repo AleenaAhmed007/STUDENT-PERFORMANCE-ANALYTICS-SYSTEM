@@ -2,6 +2,8 @@
 
 Run:  streamlit run app.py
 """
+from pathlib import Path
+
 import streamlit as st
 
 from utils import data as D
@@ -10,6 +12,8 @@ from utils import ui
 st.set_page_config(page_title="Student Performance Analytics", page_icon=":material/school:",
                    layout="wide", initial_sidebar_state="auto")
 ui.html(ui.CSS)
+ASSETS = Path(__file__).parent / "assets"
+st.logo(str(ASSETS / "logo.svg"), size="large", icon_image=str(ASSETS / "icon.svg"))   # icon only when the sidebar is closed
 
 PAGES = {
     "": [st.Page("views/home.py", title="Home", icon=":material/home:", default=True)],

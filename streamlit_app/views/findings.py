@@ -19,7 +19,7 @@ def gap(name, s):
 
 
 ui.header("Findings & recommendations",
-          "What the evidence supports, how strong it is, and what it cannot tell you. Paired numbers are Math first, then Portuguese. This page always uses all 1,044 project records and ignores the filters.")
+          "What the evidence supports, how strong it is, and what it cannot tell you. Paired numbers are Math first, then Portuguese. This page always uses all 1,044 project records and ignores the filters.", data=full)
 
 fail0, fail1 = both(lambda d: d[d.failures == 0].lower_grade.mean()), both(lambda d: d[d.failures > 0].lower_grade.mean())
 study3, study1 = both(lambda d: d[d.studytime == 3].G3.mean()), both(lambda d: d[d.studytime == 1].G3.mean())
@@ -54,7 +54,7 @@ FINDINGS = [
      "Mousinho da Silveira has 46 Math records, and age 19+ has 29."),
 ]
 ui.html('<div class="fgrid">' + "".join(
-    f'<div class="finding"><h4>{t}</h4><div class="big">{big}</div><p>{ev}</p><p class="cav">Caution: {cav}</p></div>'
+    f'<div class="finding"><div class="big">{big}</div><h4>{t}</h4><p>{ev}</p><div class="cav">{ui.icon("warning")}<span>Caution: {cav}</span></div></div>'
     for t, big, ev, cav in FINDINGS) + "</div>")
 st.write("")
 
@@ -63,19 +63,23 @@ ui.panel("evidence", "The evidence side by side",
          charts.forest(gaps.reset_index()))
 
 st.subheader("Recommendations for discussion", anchor=False)
-st.dataframe(pd.DataFrame([
+RECOMMENDATIONS = [
     ["1", "Review records after G1 and again after G2, not only at the final grade", "Strong", "Low"],
     ["2", "Use past failures as a reason to start a conversation, never as a label", "Strong", "Medium"],
     ["3", "Find out why some final grades are 0 before drawing any conclusion", "Solid count", "Medium"],
     ["4", "Offer help with study routines and planning, not only more hours", "Moderate", "Low"],
     ["5", "Follow up on absences as a second signal, next to grades and failures", "Weak", "Low"],
     ["6", "Record when and why support is given, so that it can be evaluated properly later", "Data gap", "Low"],
-], columns=["Priority", "Suggestion", "Evidence", "Risk of misuse"]), hide_index=True, width="stretch")
+]
+ui.html('<div class="recs">' + "".join(
+    f'<div class="rec"><div class="num">{n}</div><div class="what">{what}</div>'
+    f'<div class="tags"><span>Evidence: {evidence.lower()}</span><span>Risk of misuse: {risk.lower()}</span></div></div>'
+    for n, what, evidence, risk in RECOMMENDATIONS) + "</div>")
 
 a, b = st.columns(2, gap="medium")
 with a, st.container(border=True, key="panel_limits"):
-    st.markdown("""**Limitations**
-- **Association is not causation.** These are observations, not an experiment.
+    ui.html('<div class="p-title">Limitations</div>')
+    st.markdown("""- **Association is not causation.** These are observations, not an experiment.
 - **Records are not people.** About 382 students are in both files, and there is no student ID.
 - **Two schools, 2005-2006.** Results may not hold for other places or years.
 - **Self-reported answers** such as study time and alcohol use can be wrong.
@@ -83,8 +87,8 @@ with a, st.container(border=True, key="panel_limits"):
 - **Many comparisons.** When many factors are checked, some gaps appear by chance.
 - **No dates.** G1 to G3 is progress within one year, not a long-term trend.""")
 with b, st.container(border=True, key="panel_ethics"):
-    st.markdown("""**Using this responsibly**
-- Do not say that a student will fail. Nothing here predicts an individual.
+    ui.html('<div class="p-title">Using this responsibly</div>')
+    st.markdown("""- Do not say that a student will fail. Nothing here predicts an individual.
 - Do not select students by sex, school, age, family or lifestyle.
 - Show the number of records with every average.
 - Report groups, not individuals. Combined attributes can identify someone.
